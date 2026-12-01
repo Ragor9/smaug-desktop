@@ -1,0 +1,40 @@
+diff --git a/apps/desktop/electron-builder.json b/apps/desktop/electron-builder.json
+index 6975a78..664101b 100644
+--- a/apps/desktop/electron-builder.json
++++ b/apps/desktop/electron-builder.json
+@@ -3,8 +3,8 @@
+   "extraMetadata": {
+     "name": "bitwarden"
+   },
+-  "productName": "Bitwarden",
+-  "appId": "com.bitwarden.desktop",
++  "productName": "Smaug",
++  "appId": "io.github.ragor9.smaug",
+   "buildDependenciesFromSource": true,
+   "copyright": "Copyright © 2015-2026 Bitwarden Inc.",
+   "directories": {
+diff --git a/apps/desktop/src/index.html b/apps/desktop/src/index.html
+index 044d7eb..1bf45c6 100644
+--- a/apps/desktop/src/index.html
++++ b/apps/desktop/src/index.html
+@@ -8,7 +8,7 @@
+         img-src 'self' data: *; child-src *; frame-src *; connect-src *;"
+     />
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+-    <title>Bitwarden</title>
++    <title>Smaug</title>
+     <base href="" />
+   </head>
+   <body>
+diff --git a/apps/desktop/src/package.json b/apps/desktop/src/package.json
+index 39c463d..57d74e7 100644
+--- a/apps/desktop/src/package.json
++++ b/apps/desktop/src/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@bitwarden/desktop",
+-  "productName": "Bitwarden",
++  "productName": "Smaug",
+   "desktopName": "bitwarden.desktop",
+   "description": "A secure and free password manager for all of your devices.",
+   "version": "2026.10.4",

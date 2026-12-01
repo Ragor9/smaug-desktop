@@ -1,0 +1,3 @@
+# Patches e arquivos extras: bytes exatos, sem conversão de fim de linha.
+patches/** -text
+extras/** -text

@@ -1,0 +1,32 @@
+diff -ruN a/apps/desktop/src/vault/app/vault-v3/vault-filter/filters/collection-filter.component.html b/apps/desktop/src/vault/app/vault-v3/vault-filter/filters/collection-filter.component.html
+--- a/apps/desktop/src/vault/app/vault-v3/vault-filter/filters/collection-filter.component.html	2026-11-30 19:51:46.243328300 -0300
++++ b/apps/desktop/src/vault/app/vault-v3/vault-filter/filters/collection-filter.component.html	2026-11-30 19:51:46.665528500 -0300
+@@ -1,6 +1,6 @@
+ @if (collection().children.length) {
+   <bit-nav-group
+-    [icon]="collection().node.icon"
++    icon="bwi-vault"
+     [text]="displayName()"
+     [appA11yTitle]="displayName()"
+     (click)="applyFilter($event)"
+@@ -13,7 +13,7 @@
+   </bit-nav-group>
+ } @else {
+   <bit-nav-item
+-    [icon]="collection().node.icon"
++    icon="bwi-vault"
+     [forceActiveStyles]="isActive()"
+     [text]="displayName()"
+     [appA11yTitle]="displayName()"
+diff -ruN a/apps/desktop/src/vault/app/vault-v3/vault-items/vault-cipher-row.component.html b/apps/desktop/src/vault/app/vault-v3/vault-items/vault-cipher-row.component.html
+--- a/apps/desktop/src/vault/app/vault-v3/vault-items/vault-cipher-row.component.html	2026-11-30 19:51:47.187752800 -0300
++++ b/apps/desktop/src/vault/app/vault-v3/vault-items/vault-cipher-row.component.html	2026-11-30 19:51:47.607574600 -0300
+@@ -8,7 +8,7 @@
+   />
+ </td>
+ <td bitCell [ngClass]="RowHeightClass" class="tw-flex tw-items-center tw-gap-2">
+-  <app-vault-icon [cipher]="cipher()"></app-vault-icon>
++  <app-vault-icon [cipher]="cipher()" [enhanced]="true"></app-vault-icon>
+   <div class="tw-truncate">
+     <div class="tw-inline-flex tw-w-full">
+       <button

@@ -1,0 +1,29 @@
+diff --git a/libs/components/src/anon-layout/anon-layout.component.html b/libs/components/src/anon-layout/anon-layout.component.html
+index 8849271..4060bf0 100644
+--- a/libs/components/src/anon-layout/anon-layout.component.html
++++ b/libs/components/src/anon-layout/anon-layout.component.html
+@@ -1,4 +1,4 @@
+-<bit-landing-layout [hideBackgroundIllustration]="true">
++<bit-landing-layout [hideBackgroundIllustration]="false">
+   <bit-landing-header [hideLogo]="hideLogo()">
+     <ng-content select="[slot=header-actions]"></ng-content>
+   </bit-landing-header>
+diff --git a/libs/components/src/landing-layout/landing-layout.component.html b/libs/components/src/landing-layout/landing-layout.component.html
+index a33054e..e706132 100644
+--- a/libs/components/src/landing-layout/landing-layout.component.html
++++ b/libs/components/src/landing-layout/landing-layout.component.html
+@@ -11,12 +11,12 @@
+   </main>
+   @if (!hideBackgroundIllustration()) {
+     <div
+-      class="tw-hidden md:tw-block [&_svg]:tw-absolute tw-z-[1] tw-opacity-[.11] [&_svg]:tw-bottom-0 [&_svg]:tw-start-0 [&_svg]:tw-w-[35%] [&_svg]:tw-max-w-[450px]"
++      class="tw-hidden md:tw-block [&_svg]:tw-absolute tw-z-[1] tw-opacity-[.4] [&_svg]:tw-bottom-0 [&_svg]:tw-start-0 [&_svg]:tw-w-[35%] [&_svg]:tw-max-w-[450px]"
+     >
+       <bit-svg [content]="leftIllustration"></bit-svg>
+     </div>
+     <div
+-      class="tw-hidden md:tw-block [&_svg]:tw-absolute tw-z-[1] tw-opacity-[.11] [&_svg]:tw-bottom-0 [&_svg]:tw-end-0 [&_svg]:tw-w-[35%] [&_svg]:tw-max-w-[450px]"
++      class="tw-hidden md:tw-block [&_svg]:tw-absolute tw-z-[1] tw-opacity-[.4] [&_svg]:tw-bottom-0 [&_svg]:tw-end-0 [&_svg]:tw-w-[35%] [&_svg]:tw-max-w-[450px]"
+     >
+       <bit-svg [content]="rightIllustration"></bit-svg>
+     </div>

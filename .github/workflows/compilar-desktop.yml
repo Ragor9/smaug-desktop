@@ -1,0 +1,136 @@
+# Compila o app de desktop do Smaug para Windows (x64) numa máquina do GitHub.
+# Código oficial do Bitwarden (tag fixa, conferida pelo commit) + patches/ + extras/ + extras-smaug/.
+# Sem assinatura digital e sem atualização automática. Saída: Smaug-Portable (um .exe que roda
+# sem instalar) e o SHA-256 dele, como artefato da execução.
+#
+# Servidor padrão (opcional): variável de repositório SMAUG_SERVIDOR (ex.: https://cofre.exemplo.com)
+# ou, chamado de outro repositório (workflow_call), a entrada "servidor". Sem ela, o app pede o
+# servidor na tela de entrada, como o Bitwarden.
+name: Compilar desktop
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      servidor:
+        description: Endereço do servidor (https://...) já configurado no app
+        type: string
+        required: false
+        default: ""
+      repositorio:
+        description: Repositório com os patches (padrão, o que chama)
+        type: string
+        required: false
+        default: ""
+      ref:
+        description: Branch, tag ou commit dos patches
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compilar-desktop
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-2022
+    timeout-minutes: 150
+    env:
+      BITWARDEN_TAG: desktop-v2026.10.4
+      BITWARDEN_COMMIT: 94f753799058775f04190d6083d33692d7e59645
+      NODE_OPTIONS: --max_old_space_size=4096
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Baixar este repositório (patches)
+        # actions/checkout v7.0.1, preso pelo commit (o mesmo do workflow oficial do Bitwarden)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ${{ inputs.repositorio || github.repository }}
+          ref: ${{ inputs.ref }}
+          path: smaug
+          persist-credentials: false
+
+      - name: Baixar o código oficial do Bitwarden e conferir o commit
+        run: |
+          git -c core.autocrlf=false clone --quiet --depth 1 --branch $env:BITWARDEN_TAG https://github.com/bitwarden/clients.git clients
+          $commit = git -C clients rev-parse HEAD
+          if ($commit -ne $env:BITWARDEN_COMMIT) { throw "Tag $env:BITWARDEN_TAG aponta para $commit, esperado $env:BITWARDEN_COMMIT" }
+          Write-Host "Código oficial em $commit"
+
+      - name: Aplicar os patches e os arquivos extras
+        working-directory: clients
+        run: |
+          Get-ChildItem ../smaug/patches/*.patch | Sort-Object Name | ForEach-Object {
+            Write-Host "Aplicando $($_.Name)"
+            git apply --whitespace=nowarn $_.FullName
+            if ($LASTEXITCODE -ne 0) { throw "Falhou: $($_.Name)" }
+          }
+          Copy-Item -Path ../smaug/extras/* -Destination . -Recurse -Force
+          # Marca do Smaug: ícones do .exe, da janela e da bandeja (gerados por ferramentas/marca_smaug.py)
+          Copy-Item -Path ../smaug/extras-smaug/* -Destination . -Recurse -Force
+          git status --short | Measure-Object | ForEach-Object { Write-Host "$($_.Count) arquivos alterados ou novos" }
+
+      - name: Servidor padrão
+        working-directory: clients
+        env:
+          SERVIDOR: ${{ inputs.servidor || vars.SMAUG_SERVIDOR }}
+        run: |
+          $arquivo = "apps/desktop/src/app/services/init.service.ts"
+          if (-not $env:SERVIDOR) { Write-Host "Sem servidor padrão: o app pede na tela de entrada."; exit 0 }
+          if ($env:SERVIDOR -notmatch '^https://[A-Za-z0-9.-]+(:\d+)?/?$') { throw "SERVIDOR precisa ser https://host" }
+          $texto = [IO.File]::ReadAllText($arquivo)
+          if (-not $texto.Contains("__SMAUG_SERVIDOR__")) { throw "Marcador não encontrado em $arquivo" }
+          [IO.File]::WriteAllText($arquivo, $texto.Replace("__SMAUG_SERVIDOR__", $env:SERVIDOR.TrimEnd('/')))
+          Write-Host "Servidor padrão configurado (endereço não exibido no log)."
+
+      - name: Preparar o Node
+        # actions/setup-node v7.0.0, preso pelo commit
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version-file: clients/.nvmrc
+          cache: npm
+          cache-dependency-path: clients/package-lock.json
+
+      - name: Instalar as dependências (exatamente as do package-lock oficial)
+        working-directory: clients
+        run: npm ci
+
+      - name: Compilar os módulos nativos (Rust)
+        working-directory: clients/apps/desktop/desktop_native
+        run: node build.js --target=x86_64-pc-windows-msvc --release
+
+      - name: Compilar o app
+        working-directory: clients/apps/desktop
+        run: npm run build:oss
+
+      - name: Empacotar (portable, x64, sem assinatura, sem publicar)
+        working-directory: clients/apps/desktop
+        run: |
+          npx electron-builder --win portable --x64 -p never
+          $exe = Get-ChildItem dist/*Portable*.exe | Select-Object -First 1
+          if (-not $exe) { throw "Nenhum .exe portable em dist/" }
+          $versao = (Get-Content package.json | ConvertFrom-Json).version
+          $nome = "Smaug-Portable-$versao.exe"
+          if ($exe.Name -ne $nome) { Move-Item $exe.FullName "dist/$nome" }
+          $hash = (Get-FileHash "dist/$nome" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $nome" | Set-Content -Encoding ascii "dist/$nome.sha256"
+          Write-Host "SHA-256: $hash"
+          "NOME_EXE=$nome" >> $env:GITHUB_ENV
+
+      - name: Guardar o resultado
+        # actions/upload-artifact v7.0.1, preso pelo commit
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: ${{ env.NOME_EXE }}
+          path: |
+            clients/apps/desktop/dist/${{ env.NOME_EXE }}
+            clients/apps/desktop/dist/${{ env.NOME_EXE }}.sha256
+          if-no-files-found: error
+          retention-days: 30

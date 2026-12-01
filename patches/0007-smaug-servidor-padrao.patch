@@ -1,0 +1,56 @@
+diff -ruN a/apps/desktop/src/app/services/init.service.ts b/apps/desktop/src/app/services/init.service.ts
+--- a/apps/desktop/src/app/services/init.service.ts
++++ b/apps/desktop/src/app/services/init.service.ts
+@@ -11,6 +11,10 @@
+ import { EventUploadService } from "@bitwarden/common/dirt/event-logs/services/event-upload.service";
+ import { SharedUnlockPeerService } from "@bitwarden/common/key-management/shared-unlock";
+ import { DefaultVaultTimeoutService } from "@bitwarden/common/key-management/vault-timeout";
++import {
++  EnvironmentService,
++  Region,
++} from "@bitwarden/common/platform/abstractions/environment.service";
+ import { I18nService as I18nServiceAbstraction } from "@bitwarden/common/platform/abstractions/i18n.service";
+ import { PlatformUtilsService as PlatformUtilsServiceAbstraction } from "@bitwarden/common/platform/abstractions/platform-utils.service";
+ import { SdkLoadService } from "@bitwarden/common/platform/abstractions/sdk/sdk-load.service";
+@@ -37,6 +41,13 @@
+ 
+ import { UpdateRestartService } from "./update-restart.service";
+ 
++/**
++ * Smaug: servidor padrão. A compilação troca o marcador pela variável SMAUG_SERVIDOR do
++ * repositório (GitHub Actions). Sem a variável, o app se comporta como o Bitwarden: o servidor
++ * é escolhido na tela de entrada.
++ */
++const SMAUG_SERVIDOR: string = "__SMAUG_SERVIDOR__";
++
+ @Injectable()
+ export class InitService {
+   constructor(
+@@ -71,6 +82,7 @@
+     private updateRestartService: UpdateRestartService,
+     private logService: LogService,
+     private automationDriver: AutomationDriver,
++    private environmentService: EnvironmentService,
+   ) {}
+ 
+   init() {
+@@ -82,6 +94,19 @@
+       this.nativeMessagingService.init();
+       await this.migrationRunner.waitForCompletion(); // Desktop will run migrations in the main process
+ 
++      // Smaug: com servidor definido na compilação, antes do login o app sempre aponta para ele,
++      // nunca para a nuvem do Bitwarden. É o mesmo que escolher "auto-hospedado" e digitar o
++      // endereço na tela.
++      if (SMAUG_SERVIDOR.startsWith("https://")) {
++        const ambiente = await firstValueFrom(this.environmentService.globalEnvironment$);
++        if (
++          ambiente.getRegion() !== Region.SelfHosted ||
++          ambiente.getUrls().base !== SMAUG_SERVIDOR
++        ) {
++          await this.environmentService.setEnvironment(Region.SelfHosted, { base: SMAUG_SERVIDOR });
++        }
++      }
++
+       const accounts = await firstValueFrom(this.accountService.accounts$);
+       const userIds = Object.keys(accounts) as UserId[];
+       await this.tokenService.cleanupTokenStorage(userIds);

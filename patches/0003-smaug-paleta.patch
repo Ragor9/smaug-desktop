@@ -1,0 +1,1209 @@
+diff --git a/apps/desktop/src/main/window.main.ts b/apps/desktop/src/main/window.main.ts
+index 3ad3cfe..3d0ca81 100644
+--- a/apps/desktop/src/main/window.main.ts
++++ b/apps/desktop/src/main/window.main.ts
+@@ -467,7 +467,7 @@ export class WindowMain {
+       title: app.name,
+       icon: this.windowIcon(),
+       titleBarStyle: isMac() ? "hiddenInset" : isWindows() ? "hidden" : undefined,
+-      titleBarOverlay: isWindows() ? { color: "#262626", symbolColor: "#f5f5f5", height: 52 } : undefined,
++      titleBarOverlay: isWindows() ? { color: "#1d1917", symbolColor: "#f3e9d8", height: 52 } : undefined,
+       autoHideMenuBar: isWindows(),
+       show: false,
+       backgroundColor: await this.getBackgroundColor(),
+@@ -633,9 +633,9 @@ export class WindowMain {
+ 
+     switch (theme) {
+       case "light":
+-        return "#ededed";
++        return "#ebe1d1";
+       case "dark":
+-        return "#15181e";
++        return "#13100f";
+     }
+   }
+ 
+diff --git a/apps/desktop/src/scss/cofre-catalog.scss b/apps/desktop/src/scss/cofre-catalog.scss
+index b70c056..9a14566 100644
+--- a/apps/desktop/src/scss/cofre-catalog.scss
++++ b/apps/desktop/src/scss/cofre-catalog.scss
+@@ -7,7 +7,7 @@
+   width: 32px;
+   height: 32px;
+   border-radius: 7px;
+-  background: color-mix(in srgb, var(--item-color) 16%, #252525);
++  background: color-mix(in srgb, var(--item-color) 16%, #1c1816);
+   overflow: hidden;
+   margin-right: 7px;
+   img {
+@@ -40,14 +40,14 @@ app-cofre-add-item bit-dialog > section {
+   width: 600px !important;
+   max-width: calc(100vw - 32px) !important;
+   min-height: 610px;
+-  border: 1px solid #505050 !important;
++  border: 1px solid #423a34 !important;
+   border-radius: 10px !important;
+-  background: #272727 !important;
++  background: #1e1a17 !important;
+ }
+ app-cofre-add-item bit-dialog > section > header {
+   padding: 40px 28px 16px !important;
+   border: 0 !important;
+-  background: #2b2c30 !important;
++  background: #231e1b !important;
+   justify-content: center;
+   [bitDialogTitle] {
+     font: 600 21px/1.3 Inter !important;
+@@ -68,20 +68,20 @@ app-cofre-add-item bit-dialog > section > header {
+   width: 80%;
+   margin: 6px auto 30px;
+   padding: 10px 12px;
+-  border: 1px solid #777;
++  border: 1px solid #6d6159;
+   border-radius: 8px;
+-  color: #b9b9b9;
++  color: #beb1a3;
+   input {
+     width: 100%;
+     min-width: 0;
+     background: transparent;
+     border: 0;
+     outline: none;
+-    color: #eee;
++    color: #ece2d1;
+     font: 400 16px Inter;
+   }
+   &:focus-within {
+-    outline: 3px solid #558ecd;
++    outline: 3px solid #cda555;
+     outline-offset: 1px;
+   }
+ }
+@@ -97,18 +97,18 @@ app-cofre-add-item bit-dialog > section > header {
+     gap: 16px;
+     min-height: 98px;
+     padding: 14px 12px;
+-    background: #222;
+-    border: 1px solid #606060;
++    background: #1a1614;
++    border: 1px solid #534842;
+     border-radius: 9px;
+-    color: #f3f3f3;
++    color: #f1e7d6;
+     text-align: left;
+     font: 500 15px/1.3 Inter;
+     &:hover {
+-      background: #303b47;
+-      border-color: #89b5e5;
++      background: #2f2925;
++      border-color: #e5c689;
+     }
+     &:focus-visible {
+-      outline: 2px solid #8cbbef;
++      outline: 2px solid #e8cc93;
+       outline-offset: 2px;
+     }
+   }
+@@ -133,17 +133,17 @@ app-cofre-add-item bit-dialog > section > header {
+   min-height: 52px;
+   margin-top: 16px;
+   padding: 10px 14px;
+-  border: 1px solid #606060;
++  border: 1px solid #534842;
+   border-radius: 9px;
+-  background: #222;
+-  color: #eee;
++  background: #1a1614;
++  color: #ece2d1;
+   font: 500 15px Inter;
+   > span:first-child {
+     flex: 1;
+     text-align: left;
+   }
+   &:hover {
+-    background: #303b47;
++    background: #2f2925;
+   }
+ }
+ .cofre-category-miniatures {
+@@ -155,22 +155,22 @@ app-cofre-add-item bit-dialog > section > header {
+   }
+ }
+ .cofre-category-footnote {
+-  border-top: 1px solid #414141;
++  border-top: 1px solid #342d29;
+   padding-top: 20px;
+   margin-top: 18px;
+-  color: #aaa;
++  color: #b0a396;
+   font-size: 12px;
+   text-align: center;
+ }
+ .cofre-category-no-results {
+   text-align: center;
+   padding: 32px;
+-  color: #bbb;
++  color: #c0b2a5;
+ }
+ .cofre-desktop {
+   .cofre-personal-folders {
+     margin: 24px 10px 10px;
+-    border-top: 1px solid #35383e;
++    border-top: 1px solid #2d2723;
+     padding-top: 12px;
+     summary {
+       display: flex;
+@@ -179,15 +179,15 @@ app-cofre-add-item bit-dialog > section > header {
+       cursor: pointer;
+       padding: 8px 4px;
+       font: 500 12px Inter;
+-      color: #b7bdc7;
++      color: #c3b6a7;
+     }
+     .cofre-folder-add {
+       display: block;
+       margin: 8px 6px;
+       padding: 5px 9px;
+-      border: 1px solid #4d5055;
++      border: 1px solid #433a35;
+       border-radius: 5px;
+-      color: #c6d7ef;
++      color: #efe1c6;
+       background: transparent;
+     }
+     .cofre-folder-nav {
+@@ -224,7 +224,7 @@ app-cofre-add-item bit-dialog > section > header {
+     }
+     p {
+       font: 400 13px/1.65 Inter;
+-      color: #b4b4b4;
++      color: #baac9e;
+       margin: 0 0 14px !important;
+     }
+     app-cofre-gauge {
+@@ -248,26 +248,26 @@ app-cofre-add-item bit-dialog > section > header {
+       text-align: center;
+       strong {
+         display: block;
+-        color: #fff;
++        color: #fcf2e0;
+         font: 650 48px/1 Inter;
+       }
+       span {
+         display: block;
+         font: 600 13px Inter;
+-        color: #b3b3b3;
++        color: #b9ab9e;
+         margin-top: 9px;
+       }
+     }
+   }
+   .cofre-gauge-caption {
+     font-size: 10px;
+-    color: #a5a5a5;
++    color: #ac9e91;
+   }
+   .cofre-strength-distribution {
+     padding: 17px 18px;
+-    border: 1px solid #414141;
++    border: 1px solid #342d29;
+     border-radius: 9px;
+-    background: #333;
++    background: #28221f;
+     box-shadow: 0 3px 7px #0003;
+     margin-bottom: 16px;
+     h2 {
+@@ -276,7 +276,7 @@ app-cofre-add-item bit-dialog > section > header {
+     }
+     p {
+       font-size: 12px;
+-      color: #aaa;
++      color: #b0a396;
+       margin-bottom: 0;
+     }
+   }
+@@ -296,7 +296,7 @@ app-cofre-add-item bit-dialog > section > header {
+     gap: 14px;
+     flex-wrap: wrap;
+     margin-top: 13px;
+-    color: #bbb;
++    color: #c0b2a5;
+     font-size: 10px;
+     span {
+       display: flex;
+@@ -310,7 +310,7 @@ app-cofre-add-item bit-dialog > section > header {
+     }
+     b {
+       font-weight: 600;
+-      color: #ddd;
++      color: #ded2c2;
+     }
+   }
+   .cofre-watchtower-grid {
+@@ -326,13 +326,13 @@ app-cofre-add-item bit-dialog > section > header {
+     min-width: 0;
+     overflow: hidden;
+     padding: 20px 16px 0;
+-    background: #333;
+-    border: 1px solid #464646;
++    background: #28221f;
++    border: 1px solid #39312d;
+     border-radius: 9px;
+     box-shadow: 0 4px 8px #0003;
+     > strong {
+       font: 650 48px/1 Inter;
+-      color: #fff;
++      color: #fcf2e0;
+       display: block;
+       margin-bottom: 24px;
+     }
+@@ -342,7 +342,7 @@ app-cofre-add-item bit-dialog > section > header {
+     }
+     p {
+       font: 400 12px/1.5 Inter;
+-      color: #b6b6b6;
++      color: #bbaea0;
+       min-height: 37px;
+       margin: 0 0 14px !important;
+     }
+@@ -354,14 +354,14 @@ app-cofre-add-item bit-dialog > section > header {
+       margin: auto -16px 0;
+       padding: 12px 16px;
+       border: 0;
+-      border-top: 1px solid #4a4a4a;
++      border-top: 1px solid #3c3430;
+       background: #ffffff02;
+-      color: #8abcf5;
++      color: #e9cd96;
+       font: 500 14px Inter;
+       &:hover,
+       &[aria-pressed="true"] {
+-        background: #244361;
+-        color: #c3e1ff;
++        background: #614d24;
++        color: #f4e8ce;
+       }
+     }
+     .cofre-watermark {
+@@ -370,18 +370,18 @@ app-cofre-add-item bit-dialog > section > header {
+       top: 20px;
+       font-size: 48px;
+       opacity: 0.13;
+-      color: #bbb;
++      color: #c0b2a5;
+       pointer-events: none;
+     }
+   }
+   .cofre-watchtower-card[data-tone="warning"] {
+-    background: linear-gradient(150deg, #4b3832, #333 70%);
++    background: linear-gradient(150deg, #302926, #28221f 70%);
+     .cofre-watermark {
+       color: #e38b64;
+     }
+   }
+   .cofre-watchtower-card[data-tone="purple"] {
+-    background: linear-gradient(150deg, #39334c, #333 70%);
++    background: linear-gradient(150deg, #312a26, #28221f 70%);
+     .cofre-watermark {
+       color: #c49fea;
+     }
+@@ -398,20 +398,20 @@ app-cofre-add-item bit-dialog > section > header {
+   }
+   .cofre-watchtower-footer {
+     font: 400 11px/1.7 Inter;
+-    color: #aaa;
++    color: #b0a396;
+     margin-top: 24px;
+     p {
+       margin: 8px 0;
+     }
+     summary {
+       cursor: pointer;
+-      color: #bdd1ea;
++      color: #eadbbd;
+     }
+   }
+ }
+ .cofre-manage-vaults {
+   font: 400 14px/1.6 Inter;
+-  color: #ccc;
++  color: #cfc2b4;
+   > img {
+     width: 48px;
+     height: 48px;
+@@ -419,13 +419,13 @@ app-cofre-add-item bit-dialog > section > header {
+   }
+   h2 {
+     font-size: 19px;
+-    color: #eee;
++    color: #ece2d1;
+   }
+   button {
+     padding: 8px 12px;
+-    border: 1px solid #548acd;
++    border: 1px solid #cda554;
+     border-radius: 6px;
+-    background: #086cdf;
++    background: #d4a23a;
+     color: white;
+   }
+ }
+@@ -467,21 +467,21 @@ app-cofre-add-item bit-dialog > section > header {
+ .cofre-classification {
+   padding: 16px 0;
+   margin: 10px 0 18px;
+-  border-top: 1px solid #424242;
++  border-top: 1px solid #352e2a;
+   label {
+     display: block;
+     font: 600 13px Inter;
+-    color: #c7c7c7;
++    color: #cbbeaf;
+     margin-bottom: 10px;
+   }
+   select {
+     display: block;
+     width: 100%;
+     padding: 10px 12px;
+-    border: 1px solid #666;
++    border: 1px solid #594e48;
+     border-radius: 6px;
+-    background: #292929;
+-    color: #eee;
++    background: #201b19;
++    color: #ece2d1;
+     font: 400 14px Inter;
+   }
+ }
+@@ -494,10 +494,10 @@ app-cofre-add-item bit-dialog > section > header {
+ .cofre-desktop app-vault-list tr[appVaultCipherRow] td:nth-child(2) span.tw-text-sm{font-size:12px!important;}
+ app-cofre-add-item bit-dialog>section{min-height:min(740px,calc(100vh - 48px));}
+ /* Ajustes após comparação no aplicativo real. */
+-app-cofre-add-item bit-dialog>section>header{position:relative;padding:76px 24px 10px!important;background:#2b2c30!important;}
++app-cofre-add-item bit-dialog>section>header{position:relative;padding:76px 24px 10px!important;background:#231e1b!important;}
+ app-cofre-add-item bit-dialog>section>header h2{text-align:center;}
+ app-cofre-add-item bit-dialog>section>header button[biticonbutton]{position:absolute!important;top:16px!important;right:20px!important;}
+-app-cofre-add-item bit-dialog>section>div{background:#262626!important;}
++app-cofre-add-item bit-dialog>section>div{background:#1d1917!important;}
+ app-cofre-add-item bit-dialog>section>div>[cdkscrollable]{padding:0!important;}
+ app-cofre-add-item .cofre-category-dialog{padding:0 24px 28px!important;}
+ app-cofre-add-item .cofre-category-search{width:73%;height:44px;margin:0 auto 30px;}
+diff --git a/apps/desktop/src/scss/cofre-desktop.scss b/apps/desktop/src/scss/cofre-desktop.scss
+index 7e7ff2f..e4d6a1e 100644
+--- a/apps/desktop/src/scss/cofre-desktop.scss
++++ b/apps/desktop/src/scss/cofre-desktop.scss
+@@ -1,73 +1,73 @@
+ /* Referência: 1Password 8.12.44 Windows, tema escuro. Componentes e ações do Bitwarden. */
+ html,html.theme_dark,html.theme_light {
+  color-scheme:dark;
+- --cofre-bg:#262626;--cofre-sidebar:#1e2126;--cofre-field:#303030;--cofre-text:#f5f5f5;--cofre-muted:#adadad;--cofre-blue:#0077ff;
+- --color-background:38 38 38;--color-background-alt:38 38 38;--color-background-alt2:48 48 48;--color-background-alt3:58 58 58;--color-background-alt4:30 33 38;
+- --color-text-main:245 245 245;--color-text-muted:173 173 173;--color-text-contrast:255 255 255;--color-text-alt2:245 245 245;
+- --color-primary-100:24 50 77;--color-primary-300:102 178 255;--color-primary-600:102 178 255;--color-primary-700:135 195 255;
+- --color-secondary-100:48 48 48;--color-secondary-300:65 65 65;--color-secondary-500:100 100 100;--color-secondary-600:173 173 173;--color-secondary-700:225 225 225;
+- --color-gray-950:#1e2126;--color-gray-950-rgb:30,33,38;--color-gray-900:#262626;--color-gray-900-rgb:38,38,38;--color-gray-800:#303030;--color-gray-800-rgb:48,48,48;--color-gray-700:#3a3a3a;--color-gray-700-rgb:58,58,58;--color-gray-600:#505050;--color-gray-600-rgb:80,80,80;
+- --color-bg-primary:#262626;--color-bg-secondary:#303030;--color-bg-tertiary:#1e2126;--color-bg-quaternary:#3a3a3a;
+- --color-fg-heading:#f5f5f5;--color-fg-body:#f5f5f5;--color-fg-body-subtle:#adadad;
+- --color-border-muted:#393939;--color-border-light:#393939;--color-border-base:#545454;
+- --color-nav-bg-primary:#1e2126;--color-nav-bg-secondary:#1e2126;--color-nav-bg-brand:#1e2126;
+- --color-nav-bg-primary-strong:#595c60;--color-nav-bg-secondary-strong:#595c60;--color-nav-bg-brand-soft:#595c60;
+- --color-nav-fg-primary:#f5f5f5;--color-nav-fg-secondary:#c3c5c8;--color-nav-fg-body:#f5f5f5;
+- --color-nav-border-primary:#34373b;--color-nav-border-secondary:#34373b;
++ --cofre-bg:#1d1917;--cofre-sidebar:#1a1614;--cofre-field:#25201d;--cofre-text:#f3e9d8;--cofre-muted:#b3a598;--cofre-blue:#d4a23a;
++ --color-background:29 25 23;--color-background-alt:29 25 23;--color-background-alt2:37 32 29;--color-background-alt3:46 40 36;--color-background-alt4:26 22 20;
++ --color-text-main:243 233 216;--color-text-muted:179 165 152;--color-text-contrast:252 242 224;--color-text-alt2:243 233 216;
++ --color-primary-100:77 59 24;--color-primary-300:228 195 129;--color-primary-600:228 195 129;--color-primary-700:234 208 156;
++ --color-secondary-100:37 32 29;--color-secondary-300:52 45 41;--color-secondary-500:87 76 70;--color-secondary-600:179 165 152;--color-secondary-700:225 214 198;
++ --color-gray-950:#1a1614;--color-gray-950-rgb:26,22,20;--color-gray-900:#1d1917;--color-gray-900-rgb:29,25,23;--color-gray-800:#25201d;--color-gray-800-rgb:37,32,29;--color-gray-700:#2e2824;--color-gray-700-rgb:46,40,36;--color-gray-600:#423a34;--color-gray-600-rgb:66,58,52;
++ --color-bg-primary:#1d1917;--color-bg-secondary:#25201d;--color-bg-tertiary:#1a1614;--color-bg-quaternary:#2e2824;
++ --color-fg-heading:#f3e9d8;--color-fg-body:#f3e9d8;--color-fg-body-subtle:#b3a598;
++ --color-border-muted:#2d2723;--color-border-light:#2d2723;--color-border-base:#463d38;
++ --color-nav-bg-primary:#1a1614;--color-nav-bg-secondary:#1a1614;--color-nav-bg-brand:#1a1614;
++ --color-nav-bg-primary-strong:#4f453f;--color-nav-bg-secondary-strong:#4f453f;--color-nav-bg-brand-soft:#4f453f;
++ --color-nav-fg-primary:#f3e9d8;--color-nav-fg-secondary:#c9bcae;--color-nav-fg-body:#f3e9d8;
++ --color-nav-border-primary:#2c2522;--color-nav-border-secondary:#2c2522;
+ }
+ body,button,input,select,textarea {font-family:Inter,"Segoe UI",sans-serif!important;font-feature-settings:"ss01";}
+-html body {background:#262626!important;color:#f5f5f5;font-size:14px;}
++html body {background:#1d1917!important;color:#f3e9d8;font-size:14px;}
+ h1,h2,h3,h4{font-family:Inter,"Segoe UI",sans-serif!important;}
+-button[buttontype=primary],button[bitbutton][type=submit]{background:#006fe6!important;border-color:#006fe6!important;color:#fff!important;border-radius:6px!important;}
+-button[buttontype=primary]:hover,button[bitbutton][type=submit]:hover{background:#1683f7!important;}
++button[buttontype=primary],button[bitbutton][type=submit]{background:#d4a23a!important;border-color:#d4a23a!important;color:#0f0d0c!important;border-radius:6px!important;}
++button[buttontype=primary]:hover,button[bitbutton][type=submit]:hover{background:#e8be5c!important;}
+ button:disabled{opacity:.5;}
+-:focus-visible{outline:2px solid #77b6ff;outline-offset:2px;}
++:focus-visible{outline:2px solid #e8be5c;outline-offset:2px;}
+ .cofre-topbar,.cofre-empty-details,.cofre-header-edit,.cofre-detail-tabs,.cofre-strength-native,.cofre-item-count{display:none;}
+ .cofre-desktop {
+  >div.tw-grid{padding:0!important;gap:0!important;grid-template-rows:37px minmax(0,1fr)!important;}
+  >div.tw-grid>app-side-nav{grid-column:1;grid-row:1/3!important;min-height:0;position:relative;}
+  >div.tw-grid>main,>div.tw-grid>div.tw-col-start-2,>div.tw-grid>div.tw-col-start-3{grid-row-start:2!important;min-width:0!important;min-height:0;}
+- .cofre-topbar{display:flex;grid-column:2/-1;grid-row:1;align-items:center;gap:14px;padding:0 142px 0 14px;border-bottom:1px solid #111;background:#262626;min-width:0;-webkit-app-region:drag;}
++ .cofre-topbar{display:flex;grid-column:2/-1;grid-row:1;align-items:center;gap:14px;padding:0 142px 0 14px;border-bottom:1px solid #0d0b0a;background:#1d1917;min-width:0;-webkit-app-region:drag;}
+  .cofre-topbar>*{-webkit-app-region:no-drag;}
+- .cofre-global-search{display:flex;align-items:center;gap:9px;flex:1;min-width:80px;height:25px;border:1px solid #828282;border-radius:7px;background:#202020;padding:0 10px;color:#bdbdbd;
+- input{border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;color:#f5f5f5!important;min-width:0;width:100%;height:100%;padding:0!important;font-size:12px!important;}kbd{font:11px Inter;white-space:nowrap;color:#999;}}
+- .cofre-global-search:focus-within{border-color:#66aaff;box-shadow:0 0 0 1px #66aaff;}
+- .cofre-primary{display:flex;align-items:center;gap:8px;height:25px;padding:0 11px;border:0;border-radius:6px;background:#006fe6;color:#fff;white-space:nowrap;font-size:12px;font-weight:600;span{font-size:22px;font-weight:400;line-height:1;}}
+- .cofre-primary:hover{background:#1683f7;}
+- #main-content{padding:0!important;border-radius:0!important;background:#262626!important;}
+- #main-content:has(app-vault-v3){overflow:hidden!important;border-right:1px solid #111;}
++ .cofre-global-search{display:flex;align-items:center;gap:9px;flex:1;min-width:80px;height:25px;border:1px solid #7b6e65;border-radius:7px;background:#181513;padding:0 10px;color:#c2b4a6;
++ input{border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;color:#f3e9d8!important;min-width:0;width:100%;height:100%;padding:0!important;font-size:12px!important;}kbd{font:11px Inter;white-space:nowrap;color:#9c8e83;}}
++ .cofre-global-search:focus-within{border-color:#e8be5c;box-shadow:0 0 0 1px #e8be5c;}
++ .cofre-primary{display:flex;align-items:center;gap:8px;height:25px;padding:0 11px;border:0;border-radius:6px;background:#d4a23a;color:#0f0d0c;white-space:nowrap;font-size:12px;font-weight:600;span{font-size:22px;font-weight:400;line-height:1;}}
++ .cofre-primary:hover{background:#e8be5c;}
++ #main-content{padding:0!important;border-radius:0!important;background:#1d1917!important;}
++ #main-content:has(app-vault-v3){overflow:hidden!important;border-right:1px solid #0d0b0a;}
+  app-side-nav,bit-side-nav,#bit-side-nav{width:100%!important;min-width:0!important;max-width:none!important;}
+- #bit-side-nav{height:100%;border:0;border-right:1px solid #111;border-radius:0;background:#1e2126!important;position:relative!important;}
+- #bit-side-nav bit-nav-logo>div{padding:0 16px!important;height:37px;display:flex;align-items:center;background:#1e2126!important;-webkit-app-region:drag;}
++ #bit-side-nav{height:100%;border:0;border-right:1px solid #0d0b0a;border-radius:0;background:#1a1614!important;position:relative!important;}
++ #bit-side-nav bit-nav-logo>div{padding:0 16px!important;height:37px;display:flex;align-items:center;background:#1a1614!important;-webkit-app-region:drag;}
+  #bit-side-nav bit-nav-logo a{display:flex!important;width:108px;height:28px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;-webkit-app-region:no-drag;}
+  #bit-side-nav bit-nav-logo bit-svg,#bit-side-nav bit-nav-logo svg{display:block!important;position:static!important;width:108px!important;height:auto!important;}
+  .cofre-account-menu{position:absolute;right:8px;top:4px;z-index:60;-webkit-app-region:no-drag;}
+  .cofre-account-menu button{width:26px!important;height:26px!important;font-size:10px!important;}
+  #bit-side-nav [data-testid=nav-item-container]{height:34px!important;padding-inline:8px!important;background:transparent!important;border:0!important;border-radius:5px!important;}
+- #bit-side-nav [data-testid=nav-item-container]:hover{background:#34373b!important;}
+- #bit-side-nav [data-testid=nav-item-container][style*="--color-nav-bg-brand"],#bit-side-nav bit-nav-item[aria-pressed=true] [data-testid=nav-item-container]{background:#595c60!important;}
++ #bit-side-nav [data-testid=nav-item-container]:hover{background:#2c2522!important;}
++ #bit-side-nav [data-testid=nav-item-container][style*="--color-nav-bg-brand"],#bit-side-nav bit-nav-item[aria-pressed=true] [data-testid=nav-item-container]{background:#4f453f!important;}
+  #bit-side-nav [data-testid=nav-item-interactive]{font:500 12px/1.3 Inter,"Segoe UI",sans-serif!important;}
+- #bit-side-nav [data-testid=nav-item-container] i{font-size:16px!important;color:#b4becb;}
++ #bit-side-nav [data-testid=nav-item-container] i{font-size:16px!important;color:#c4b6a8;}
+  #bit-side-nav bit-nav-item>div{padding-inline:5px!important;}
+  #bit-side-nav bit-nav-item{display:block;margin:3px 0;}
+  #bit-side-nav button[data-testid=nav-group-collapse-arrow]{position:relative!important;}
+- .cofre-space-selector{margin:0 0 14px;border:0;border-bottom:1px solid #34373b;background:transparent;}
+- .cofre-space-selector summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;list-style:none;cursor:pointer;strong{display:block;font-size:12px;line-height:1.3;font-weight:600;}small{display:block;font-size:11px;color:#aaa;margin-top:3px;} >i{margin-left:auto;color:#b4becb;}}
++ .cofre-space-selector{margin:0 0 14px;border:0;border-bottom:1px solid #2c2522;background:transparent;}
++ .cofre-space-selector summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;list-style:none;cursor:pointer;strong{display:block;font-size:12px;line-height:1.3;font-weight:600;}small{display:block;font-size:11px;color:#b0a396;margin-top:3px;} >i{margin-left:auto;color:#c4b6a8;}}
+  .cofre-space-avatar{display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;border-radius:6px;background:#6e66ad;color:white;font-size:20px;}
+- .cofre-space-selector app-organization-filter{display:block;padding:6px 0;border-top:1px solid #34373b;}
++ .cofre-space-selector app-organization-filter{display:block;padding:6px 0;border-top:1px solid #2c2522;}
+  .cofre-folder-nav{display:block;margin-top:24px;}
+- .cofre-folder-nav>bit-nav-item [data-testid=nav-item-interactive]{font-size:12px!important;text-transform:uppercase;color:#bcbec1!important;font-weight:600!important;}
+- .cofre-tools{margin:16px 5px 0;border-top:1px solid #34373b;padding-top:8px;summary{display:flex;gap:12px;align-items:center;padding:9px 8px;list-style:none;cursor:pointer;font-size:12px;border-radius:5px;>i:last-child{margin-left:auto;} &:hover{background:#34373b;}}}
++ .cofre-folder-nav>bit-nav-item [data-testid=nav-item-interactive]{font-size:12px!important;text-transform:uppercase;color:#c3b6a7!important;font-weight:600!important;}
++ .cofre-tools{margin:16px 5px 0;border-top:1px solid #2c2522;padding-top:8px;summary{display:flex;gap:12px;align-items:center;padding:9px 8px;list-style:none;cursor:pointer;font-size:12px;border-radius:5px;>i:last-child{margin-left:auto;} &:hover{background:#2c2522;}}}
+  app-vault-v3{display:block;height:100%;}
+  .cofre-native-list-heading{display:none!important;}
+  .cofre-list-toolbar{height:52px;min-height:52px;display:flex;align-items:center;padding:0 14px;}
+  .cofre-list-toolbar app-type-filter{display:block;min-width:0;width:100%;}
+- .cofre-category-picker{display:flex;align-items:center;gap:6px;i{color:#67c8f8;}select{width:100%;min-width:0;background:transparent!important;border:0!important;color:#f5f5f5;font:600 12px Inter;padding:6px 2px;cursor:pointer;}option{background:#303030;color:#fff;}}
++ .cofre-category-picker{display:flex;align-items:center;gap:6px;i{color:#e3c17c;}select{width:100%;min-width:0;background:transparent!important;border:0!important;color:#f3e9d8;font:600 12px Inter;padding:6px 2px;cursor:pointer;}option{background:#25201d;color:#fcf2e0;}}
+  app-vault-v3>div>bit-search{display:none!important;}
+  app-vault-list{min-height:0;}
+  app-vault-list table{border-collapse:separate;border-spacing:0;}
+  app-vault-list cdk-virtual-scroll-viewport>.cdk-virtual-scroll-content-wrapper>div{padding:0 8px!important;}
+- app-vault-list thead th{border:0!important;height:42px!important;padding-top:0!important;padding-bottom:0!important;font-size:11px!important;color:#adadad!important;}
++ app-vault-list thead th{border:0!important;height:42px!important;padding-top:0!important;padding-bottom:0!important;font-size:11px!important;color:#b3a598!important;}
+  app-vault-list th:first-child,app-vault-list tr[appVaultCipherRow] td:first-child{width:18px!important;padding:0 2px!important;}
+  app-vault-list tr[appVaultCipherRow] td:first-child input{opacity:0;}
+  app-vault-list tr[appVaultCipherRow]:hover td:first-child input,app-vault-list tr[appVaultCipherRow]:focus-within td:first-child input,app-vault-list tr[appVaultCipherRow] td:first-child input:checked{opacity:1;}
+@@ -81,58 +81,58 @@ button:disabled{opacity:.5;}
+  app-vault-list tr[appVaultCipherRow] td{height:56px!important;border:0!important;padding:0 4px!important;background:transparent!important;}
+  app-vault-list tr[appVaultCipherRow] td:first-child{border-radius:5px 0 0 5px;}
+  app-vault-list tr[appVaultCipherRow] td:last-child{border-radius:0 5px 5px 0;}
+- app-vault-list tr[appVaultCipherRow]:hover td{background:#333!important;}
+- app-vault-list tr.cofre-viewed td{background:#414141!important;}
+- app-vault-list:focus-within tr.cofre-viewed td{background:#194a80!important;}
++ app-vault-list tr[appVaultCipherRow]:hover td{background:#28221f!important;}
++ app-vault-list tr.cofre-viewed td{background:#342d29!important;}
++ app-vault-list:focus-within tr.cofre-viewed td{background:#7e5d1b!important;}
+  app-vault-list tr[appVaultCipherRow] td:nth-child(2)>div{min-width:0;flex:1;}
+- app-vault-list tr[appVaultCipherRow] td:nth-child(2) button{font:600 13px/1.3 Inter!important;color:#f5f5f5!important;text-decoration:none!important;}
+- app-vault-list tr[appVaultCipherRow] td:nth-child(2) span.tw-text-sm{font:400 11px/1.3 Inter!important;color:#adadad!important;}
+- app-vault-list app-vault-icon>div{width:26px!important;height:26px!important;display:grid;place-items:center;border-radius:7px;margin:0 4px 0 0!important;background:#3f474f;}
++ app-vault-list tr[appVaultCipherRow] td:nth-child(2) button{font:600 13px/1.3 Inter!important;color:#f3e9d8!important;text-decoration:none!important;}
++ app-vault-list tr[appVaultCipherRow] td:nth-child(2) span.tw-text-sm{font:400 11px/1.3 Inter!important;color:#b3a598!important;}
++ app-vault-list app-vault-icon>div{width:26px!important;height:26px!important;display:grid;place-items:center;border-radius:7px;margin:0 4px 0 0!important;background:#3a322d;}
+  app-vault-list app-vault-icon img{max-width:23px;max-height:23px;}
+- >div.tw-grid>div:has(>.cofre-empty-details){background:#262626;border:0;border-radius:0;overflow:hidden;}
+- .cofre-empty-details{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#aaa;h2{font:600 20px/1.3 Inter!important;color:#d4d4d4;margin:24px 0 8px!important;}p{font-size:14px;line-height:1.5;}}
+- .cofre-empty-icon{font-size:42px;color:#666;}
+- .cofre-empty-hint{font-size:12px;margin-top:24px;color:#888;}
++ >div.tw-grid>div:has(>.cofre-empty-details){background:#1d1917;border:0;border-radius:0;overflow:hidden;}
++ .cofre-empty-details{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#b0a396;h2{font:600 20px/1.3 Inter!important;color:#d6cabb;margin:24px 0 8px!important;}p{font-size:14px;line-height:1.5;}}
++ .cofre-empty-icon{font-size:42px;color:#594e48;}
++ .cofre-empty-hint{font-size:12px;margin-top:24px;color:#84766c;}
+  >div.tw-grid>div:has(bit-dialog)>.cofre-empty-details{display:none;}
+- app-vault-item-dialog bit-dialog>section{max-width:none!important;width:100%!important;border:0!important;border-radius:0!important;background:#262626!important;box-shadow:none!important;}
+- app-vault-item-dialog bit-dialog>section>header{height:52px!important;min-height:52px!important;background:#262626!important;padding:8px 20px!important;border:0!important;}
+- app-vault-item-dialog [bitDialogTitle]{font:500 12px Inter!important;color:#aaa!important;}
+- .cofre-header-edit{display:inline-flex!important;align-items:center;gap:6px;height:30px!important;padding:0 10px!important;background:#383838!important;border:1px solid #505050!important;border-radius:5px!important;color:#f5f5f5!important;font-size:13px!important;}
++ app-vault-item-dialog bit-dialog>section{max-width:none!important;width:100%!important;border:0!important;border-radius:0!important;background:#1d1917!important;box-shadow:none!important;}
++ app-vault-item-dialog bit-dialog>section>header{height:52px!important;min-height:52px!important;background:#1d1917!important;padding:8px 20px!important;border:0!important;}
++ app-vault-item-dialog [bitDialogTitle]{font:500 12px Inter!important;color:#b0a396!important;}
++ .cofre-header-edit{display:inline-flex!important;align-items:center;gap:6px;height:30px!important;padding:0 10px!important;background:#2c2623!important;border:1px solid #423a34!important;border-radius:5px!important;color:#f3e9d8!important;font-size:13px!important;}
+  .cofre-footer-edit{display:none!important;}
+- app-vault-item-dialog bit-dialog>section>div{background:#262626!important;}
++ app-vault-item-dialog bit-dialog>section>div{background:#1d1917!important;}
+  app-vault-item-dialog [bitDialogContent]{display:block;width:100%!important;max-width:720px!important;margin:0 auto!important;}
+  app-vault-item-dialog [cdkScrollable]{padding:20px 32px 32px!important;}
+- app-vault-item-dialog bit-dialog>section>footer{background:#262626!important;border-top:1px solid #3a3a3a!important;padding:8px 20px!important;min-height:46px;}
++ app-vault-item-dialog bit-dialog>section>footer{background:#1d1917!important;border-top:1px solid #2e2824!important;padding:8px 20px!important;min-height:46px;}
+  app-cipher-view{display:block;container-type:inline-size;container-name:cofre-details;}
+  app-item-details-v2>section{margin:0 0 24px!important;}
+  app-item-details-v2 bit-card{display:block!important;padding:0!important;background:transparent!important;border:0!important;}
+  app-item-details-v2 [data-testid=item-name]{font:600 28px/1.2 Inter!important;letter-spacing:-.02em!important;margin:0 0 0 16px!important;padding:0!important;overflow-wrap:anywhere!important;word-break:normal!important;}
+- app-item-details-v2 bit-card>div:first-child>div{width:64px!important;height:64px!important;background:#383838!important;border:1px solid #454545;border-radius:12px;flex-shrink:0;}
++ app-item-details-v2 bit-card>div:first-child>div{width:64px!important;height:64px!important;background:#2c2623!important;border:1px solid #38302c;border-radius:12px;flex-shrink:0;}
+  app-item-details-v2 app-vault-icon>div{float:none!important;margin:0!important;}
+  app-item-details-v2 app-vault-icon img{max-width:40px!important;max-height:40px!important;}
+  app-item-details-v2 bit-card>div:nth-child(2){margin:8px 0 0 80px!important;gap:8px!important;}
+- app-item-details-v2 [data-testid=item-details-list]{font:400 12px Inter!important;color:#aaa!important;padding:0!important;border:0!important;}
+- .cofre-detail-tabs{display:flex;gap:16px;margin:0 0 14px;border-bottom:1px solid #414141;button{height:32px;border:0;border-bottom:2px solid transparent;background:transparent;padding:0 0 8px;color:#aaa;font-size:12px;display:flex;align-items:center;gap:6px;}button[aria-pressed=true]{color:#f5f5f5;border-bottom-color:#0077ff;}}
++ app-item-details-v2 [data-testid=item-details-list]{font:400 12px Inter!important;color:#b0a396!important;padding:0!important;border:0!important;}
++ .cofre-detail-tabs{display:flex;gap:16px;margin:0 0 14px;border-bottom:1px solid #342d29;button{height:32px;border:0;border-bottom:2px solid transparent;background:transparent;padding:0 0 8px;color:#b0a396;font-size:12px;display:flex;align-items:center;gap:6px;}button[aria-pressed=true]{color:#f3e9d8;border-bottom-color:#d4a23a;}}
+  .cofre-detail-grid,.cofre-detail-grid>app-login-credentials-view,.cofre-detail-grid>app-view-identity-sections{display:flex;flex-direction:column;gap:24px;min-width:0;}
+  .cofre-detail-grid>*{min-width:0;}
+  .cofre-detail-grid section{margin:0!important;}
+- .cofre-detail-grid bit-section-header{padding:0 0 8px!important;margin:0!important;h2{font:600 12px/1.3 Inter!important;color:#adadad!important;}}
+- .cofre-detail-grid bit-card,.cofre-detail-grid read-only-cipher-card>div{display:block;background:#303030!important;border:1px solid #3d3d3d!important;border-radius:8px!important;padding:0 16px!important;box-shadow:none!important;overflow:hidden;}
++ .cofre-detail-grid bit-section-header{padding:0 0 8px!important;margin:0!important;h2{font:600 12px/1.3 Inter!important;color:#b3a598!important;}}
++ .cofre-detail-grid bit-card,.cofre-detail-grid read-only-cipher-card>div{display:block;background:#25201d!important;border:1px solid #312a26!important;border-radius:8px!important;padding:0 16px!important;box-shadow:none!important;overflow:hidden;}
+  .cofre-detail-grid bit-form-field{display:block;margin:0!important;padding:12px 0!important;}
+- .cofre-detail-grid bit-form-field+bit-form-field{border-top:1px solid #414141;}
+- .cofre-detail-grid bit-form-field input,.cofre-detail-grid textarea{background:transparent!important;font:400 14px/1.5 Inter!important;color:#f5f5f5!important;min-width:0!important;}
++ .cofre-detail-grid bit-form-field+bit-form-field{border-top:1px solid #342d29;}
++ .cofre-detail-grid bit-form-field input,.cofre-detail-grid textarea{background:transparent!important;font:400 14px/1.5 Inter!important;color:#f3e9d8!important;min-width:0!important;}
+  .cofre-detail-grid textarea{resize:vertical;min-height:140px;overflow-wrap:anywhere;}
+- .cofre-detail-grid bit-label{font:400 12px Inter!important;color:#adadad!important;}
++ .cofre-detail-grid bit-label{font:400 12px Inter!important;color:#b3a598!important;}
+  .cofre-detail-grid input[type=password]{letter-spacing:.12em;}
+- .cofre-detail-grid button[biticonbutton],.cofre-detail-grid button[bitpasswordinputtoggle]{width:30px!important;height:30px!important;border:0!important;border-radius:5px!important;color:#bbb!important;flex-shrink:0;}
+- .cofre-detail-grid button[biticonbutton]:hover{background:#444!important;}
++ .cofre-detail-grid button[biticonbutton],.cofre-detail-grid button[bitpasswordinputtoggle]{width:30px!important;height:30px!important;border:0!important;border-radius:5px!important;color:#c0b2a5!important;flex-shrink:0;}
++ .cofre-detail-grid button[biticonbutton]:hover{background:#372f2b!important;}
+  .cofre-detail-grid app-autofill-options-view{display:block;margin:16px 0 0!important;}
+  .cofre-login-aside{display:flex;flex-direction:column;gap:20px;}
+  .cofre-login-aside:not(:has(section)){display:none;}
+- .cofre-strength-native{display:block;padding:12px 16px;border:1px solid #3d3d3d;border-radius:8px;background:#303030;h3{font-size:12px!important;color:#aaa!important;margin:0 0 8px!important;}strong{font-size:14px;font-weight:600;}p{font-size:12px;color:#aaa;margin:8px 0 0!important;}}
+- .cofre-strength-meter{display:flex;gap:3px;margin-top:8px;span{height:3px;flex:1;background:#505050;border-radius:2px;}span.active{background:#56b788;}}
+- .cofre-organization-native{order:20;padding-top:12px;border-top:1px solid #444;color:#aaa;font-size:12px;h3{font:500 12px Inter!important;margin:0 0 8px!important;}p{margin:0 0 8px!important;}}
+- .cofre-meta-chip{display:inline-flex;padding:4px 8px;margin-right:6px;background:#383838;border-radius:4px;color:#ccc;font-size:12px;}
++ .cofre-strength-native{display:block;padding:12px 16px;border:1px solid #312a26;border-radius:8px;background:#25201d;h3{font-size:12px!important;color:#b0a396!important;margin:0 0 8px!important;}strong{font-size:14px;font-weight:600;}p{font-size:12px;color:#b0a396;margin:8px 0 0!important;}}
++ .cofre-strength-meter{display:flex;gap:3px;margin-top:8px;span{height:3px;flex:1;background:#423a34;border-radius:2px;}span.active{background:#56b788;}}
++ .cofre-organization-native{order:20;padding-top:12px;border-top:1px solid #372f2b;color:#b0a396;font-size:12px;h3{font:500 12px Inter!important;margin:0 0 8px!important;}p{margin:0 0 8px!important;}}
++ .cofre-meta-chip{display:inline-flex;padding:4px 8px;margin-right:6px;background:#2c2623;border-radius:4px;color:#cfc2b4;font-size:12px;}
+  .cofre-detail-grid>app-item-history-v2{display:block;order:30;}
+  .cofre-detail-grid app-item-history-v2 bit-card{background:transparent!important;border:0!important;padding:0!important;}
+  .cofre-show-history>*{display:none!important;}
+@@ -145,33 +145,33 @@ button:disabled{opacity:.5;}
+ @media(min-width:1000px){.cofre-desktop:has(app-vault-v3)>div.tw-grid{grid-template-columns:268px 300px minmax(0,1fr)!important;}}
+ @media(min-width:1000px) and (max-width:1199px){.cofre-desktop:has(app-vault-v3)>div.tw-grid{grid-template-columns:192px 224px minmax(0,1fr)!important;}}
+ @media(max-width:999px){.cofre-desktop .cofre-empty-details{display:none;}.cofre-desktop .cofre-topbar{padding-right:142px;gap:8px;}.cofre-desktop .cofre-global-search kbd{display:none;}.cofre-desktop .cofre-primary{padding:0 8px;font-size:12px;}.cofre-desktop app-vault-item-dialog [cdkScrollable]{padding:16px!important;}}
+-::-webkit-scrollbar{width:8px;height:8px;}::-webkit-scrollbar-thumb{background:#666!important;border:2px solid #262626;border-radius:8px;}::-webkit-scrollbar-track{background:transparent!important;}
++::-webkit-scrollbar{width:8px;height:8px;}::-webkit-scrollbar-thumb{background:#594e48!important;border:2px solid #1d1917;border-radius:8px;}::-webkit-scrollbar-track{background:transparent!important;}
+ /* Autenticação nativa centralizada, sem ilustração ou tema anterior. */
+ auth-anon-layout{
+- display:block;min-height:100%;background:#262626;
+- bit-landing-layout>div{min-height:100vh!important;background:#262626!important;}
+- bit-landing-header header{height:37px;padding:0 142px 0 14px!important;background:#262626!important;-webkit-app-region:drag;border-bottom:1px solid #171717;}
++ display:block;min-height:100%;background:#1d1917;
++ bit-landing-layout>div{min-height:100vh!important;background:#1d1917!important;}
++ bit-landing-header header{height:37px;padding:0 142px 0 14px!important;background:#1d1917!important;-webkit-app-region:drag;border-bottom:1px solid #110f0e;}
+  bit-landing-header header>a{width:105px!important;padding:0!important;align-self:center!important;-webkit-app-region:no-drag;}
+  bit-landing-header header>div{padding:0!important;-webkit-app-region:no-drag;}
+  bit-landing-layout>div>main{justify-content:center;}
+  bit-landing-content{display:block!important;flex:0 0 auto!important;width:100%;}
+- bit-landing-content>div{background:#262626!important;padding:36px 24px!important;}
++ bit-landing-content>div{background:#1d1917!important;padding:36px 24px!important;}
+  bit-landing-content>div>div{max-width:360px!important;width:100%!important;}
+  bit-landing-hero>div{text-align:center!important;margin-bottom:24px!important;}
+  bit-landing-hero h1{font:600 24px/1.25 Inter!important;letter-spacing:-.02em;margin:16px 0 8px!important;}
+  bit-landing-hero>div>div:first-child:has(svg){width:72px!important;height:72px!important;}
+  bit-landing-card bit-base-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:24px!important;}
+- bit-label{font-size:13px!important;color:#ccc!important;}
++ bit-label{font-size:13px!important;color:#cfc2b4!important;}
+  input:not([type=checkbox]){font-size:14px!important;}
+  button[bitbutton]{border-radius:6px!important;}
+- bit-landing-footer footer{background:#262626!important;padding:12px 20px!important;color:#999!important;font-size:11px!important;}
++ bit-landing-footer footer{background:#1d1917!important;padding:12px 20px!important;color:#9c8e83!important;font-size:11px!important;}
+ }
+-.cofre-splash{font-family:Inter,"Segoe UI",sans-serif;color:#ddd;}
++.cofre-splash{font-family:Inter,"Segoe UI",sans-serif;color:#ded2c2;}
+ 
+ .cofre-desktop app-vault-list th.cofre-category-cell{padding:0 2px!important;}
+ .cofre-desktop app-vault-list th:last-child button{font-size:12px!important;min-width:22px!important;padding:4px!important;}
+ .cofre-desktop app-vault-list th:last-child i{margin:0!important;}
+-.cofre-desktop app-vault-list thead{position:sticky;top:0;background:#262626;z-index:2;}
++.cofre-desktop app-vault-list thead{position:sticky;top:0;background:#1d1917;z-index:2;}
+ 
+ /* Ajustes conferidos na captura nativa do Windows. */
+ .cofre-desktop .cofre-account-menu button{padding:0!important;display:flex;align-items:center;justify-content:center;}
+diff --git a/apps/desktop/src/scss/cofre-details.scss b/apps/desktop/src/scss/cofre-details.scss
+index e64e167..e88d5ba 100644
+--- a/apps/desktop/src/scss/cofre-details.scss
++++ b/apps/desktop/src/scss/cofre-details.scss
+@@ -7,7 +7,7 @@
+     height: 52px !important;
+     min-height: 52px !important;
+     padding: 8px 18px !important;
+-    border-bottom: 1px solid #141414 !important;
++    border-bottom: 1px solid #0f0d0c !important;
+     gap: 14px !important;
+   }
+   app-vault-item-dialog [bitDialogTitleContainer] {
+@@ -18,7 +18,7 @@
+   app-vault-item-dialog [bitDialogTitle] {
+     display: block !important;
+     min-width: 0;
+-    color: #e9e9ed !important;
++    color: #e9dfce !important;
+   }
+   .cofre-vault-breadcrumb {
+     display: flex;
+@@ -47,15 +47,15 @@
+     }
+   }
+   .cofre-breadcrumb-collection i {
+-    color: #79bee3;
++    color: #e3c079;
+   }
+   .cofre-breadcrumb-separator {
+     font-size: 12px;
+-    color: #737780;
++    color: #6f635b;
+     flex: none;
+   }
+   .cofre-breadcrumb-count {
+-    color: #b3b6bf;
++    color: #bdb0a2;
+     font-size: 11px;
+     flex: none;
+   }
+@@ -73,12 +73,12 @@
+     font: 500 13px Inter !important;
+     white-space: nowrap;
+     box-shadow: none !important;
+-    color: #e2e2e8 !important;
++    color: #e4d9c9 !important;
+   }
+   .cofre-toolbar-share button:hover,
+   .cofre-header-edit:hover {
+-    background: #373737 !important;
+-    border-color: #494949 !important;
++    background: #2b2522 !important;
++    border-color: #3b342f !important;
+   }
+   [data-testid="cofre-detail-more"] {
+     margin-left: 5px;
+@@ -109,8 +109,8 @@
+     width: 56px !important;
+     height: 56px !important;
+     border-radius: 12px;
+-    background: #303030 !important;
+-    border-color: #414141;
++    background: #25201d !important;
++    border-color: #342d29;
+   }
+   app-item-details-v2 .cofre-rich-icon {
+     margin: 0 !important;
+@@ -127,8 +127,8 @@
+   }
+   .cofre-detail-grid bit-card,
+   .cofre-detail-grid read-only-cipher-card > div {
+-    background: #292929 !important;
+-    border-color: #414141 !important;
++    background: #201b19 !important;
++    border-color: #342d29 !important;
+     border-radius: 9px !important;
+     padding: 0 16px !important;
+   }
+@@ -155,7 +155,7 @@
+     app-custom-fields-v2
+     [data-testid="custom-field"]
+     + [data-testid="custom-field"] {
+-    border-top: 1px solid #414141;
++    border-top: 1px solid #342d29;
+   }
+   .cofre-detail-grid app-autofill-options-view {
+     margin: 0 !important;
+@@ -163,7 +163,7 @@
+   .cofre-detail-grid app-autofill-options-view bit-card {
+     background: transparent !important;
+     border: 0 !important;
+-    border-top: 1px solid #414141 !important;
++    border-top: 1px solid #342d29 !important;
+     border-radius: 0 !important;
+     padding: 0 !important;
+   }
+@@ -175,7 +175,7 @@
+     align-items: center;
+     gap: 6px;
+     padding: 0 10px;
+-    color: #aaa;
++    color: #b0a396;
+     font: 400 12px Inter;
+     white-space: nowrap;
+   }
+@@ -193,7 +193,7 @@
+   .cofre-history-disclosure {
+     padding: 8px 0 0 !important;
+     order: 30;
+-    color: #a8aab1;
++    color: #b2a497;
+   }
+   .cofre-history-disclosure > summary {
+     display: flex;
+@@ -205,7 +205,7 @@
+     padding: 8px 0;
+     time {
+       margin-left: 6px;
+-      color: #c5c6cc;
++      color: #cbbeb0;
+     }
+     i {
+       transition: transform 0.15s;
+@@ -217,8 +217,8 @@
+   .cofre-history-disclosure > app-item-history-v2 {
+     display: block;
+     padding: 12px 18px;
+-    background: #292929;
+-    border: 1px solid #414141;
++    background: #201b19;
++    border: 1px solid #342d29;
+     border-radius: 8px;
+     margin-top: 8px;
+   }
+@@ -226,9 +226,9 @@
+     display: none !important;
+   }
+   .cofre-note-reader {
+-    border: 1px solid #414141;
++    border: 1px solid #342d29;
+     border-radius: 10px;
+-    background: #292929;
++    background: #201b19;
+     overflow: hidden;
+   }
+   .cofre-note-toolbar {
+@@ -237,8 +237,8 @@
+     justify-content: space-between;
+     gap: 12px;
+     padding: 10px 16px;
+-    border-bottom: 1px solid #3c3c3c;
+-    background: #2d2d2d;
++    border-bottom: 1px solid #302925;
++    background: #231e1b;
+   }
+   .cofre-note-toolbar > div {
+     display: flex;
+@@ -248,7 +248,7 @@
+   }
+   .cofre-note-toolbar h3 {
+     font: 600 12px/1.4 Inter !important;
+-    color: #e1e1e7 !important;
++    color: #e3d8c8 !important;
+     margin: 0 !important;
+   }
+   .cofre-note-toolbar > div > i {
+@@ -257,7 +257,7 @@
+   }
+   .cofre-note-toolbar > div > span {
+     font: 400 11px Inter;
+-    color: #92949e;
++    color: #998b7f;
+   }
+   .cofre-note-actions button {
+     display: inline-flex;
+@@ -269,18 +269,18 @@
+     border: 1px solid transparent;
+     border-radius: 5px;
+     background: transparent;
+-    color: #b9bbc4;
++    color: #c2b5a7;
+     font: 500 11px Inter;
+     white-space: nowrap;
+   }
+   .cofre-note-actions button:hover {
+-    background: #3a3a3a;
+-    color: #fff;
++    background: #2e2824;
++    color: #fcf2e0;
+   }
+   .cofre-note-actions button[aria-pressed="true"] {
+-    background: #344252;
+-    color: #b5d4f3;
+-    border-color: #52677d;
++    background: #524834;
++    color: #f0ddb8;
++    border-color: #5b5049;
+   }
+   .cofre-note-scroll {
+     padding: 20px;
+@@ -289,7 +289,7 @@
+     font:
+       400 14px/1.75 Inter,
+       sans-serif;
+-    color: #dddfe5;
++    color: #e1d5c5;
+   }
+   .cofre-note-collapsed {
+     max-height: 440px;
+@@ -301,7 +301,7 @@
+   }
+   .cofre-note-scroll > h4 {
+     font: 600 17px/1.4 Inter !important;
+-    color: #efeff5 !important;
++    color: #efe5d4 !important;
+     margin: 24px 0 12px !important;
+   }
+   .cofre-note-scroll > h4[data-level="2"] {
+@@ -329,16 +329,16 @@
+   .cofre-note-code {
+     min-width: 0;
+     margin: 16px 0;
+-    border: 1px solid #393c43;
++    border: 1px solid #312a26;
+     border-radius: 7px;
+-    background: #222428;
++    background: #1c1816;
+     overflow: hidden;
+   }
+   .cofre-note-code-label {
+     display: block;
+     padding: 9px 14px;
+-    border-bottom: 1px solid #363940;
+-    color: #a4a9b5;
++    border-bottom: 1px solid #2e2824;
++    color: #b2a497;
+     font: 500 10px/1.4 Inter;
+     letter-spacing: 0.06em;
+     text-transform: uppercase;
+@@ -348,7 +348,7 @@
+       400 12px/1.75 "Cascadia Code",
+       Consolas,
+       monospace;
+-    color: #d6dce6;
++    color: #e6e1d6;
+     white-space: pre;
+     overflow: auto;
+     margin: 0;
+@@ -363,7 +363,7 @@
+     overflow-wrap: anywhere;
+   }
+   .cofre-note-reader > footer {
+-    border-top: 1px solid #3c3c3c;
++    border-top: 1px solid #302925;
+     display: flex;
+     justify-content: center;
+     padding: 6px;
+@@ -372,21 +372,21 @@
+       align-items: center;
+       gap: 8px;
+       background: transparent;
+-      color: #adc9e9;
++      color: #e9d5ad;
+       border: 0;
+       border-radius: 5px;
+       padding: 7px 14px;
+       font: 500 12px Inter;
+     }
+     button:hover {
+-      background: #333;
++      background: #28221f;
+     }
+   }
+   .cofre-note-reader button:focus-visible,
+   .cofre-history-disclosure > summary:focus-visible,
+   .cofre-note-scroll:focus-visible,
+   .cofre-note-code pre:focus-visible {
+-    outline: 2px solid #86baff;
++    outline: 2px solid #ead09b;
+     outline-offset: -3px;
+   }
+ }
+@@ -493,7 +493,7 @@
+   width: 32px;
+   height: 32px;
+   color: var(--vault-color);
+-  background: color-mix(in srgb, var(--vault-color) 20%, #202329);
++  background: color-mix(in srgb, var(--vault-color) 20%, #1c1815);
+   border: 1px solid color-mix(in srgb, var(--vault-color) 35%, transparent);
+   i {
+     font-size: 17px;
+@@ -510,10 +510,10 @@
+   margin: 3px 0;
+ }
+ .cofre-personal-vault:hover {
+-  background: #34373b;
++  background: #2c2522;
+ }
+ .cofre-personal-vault.active {
+-  background: #595c60;
++  background: #4f453f;
+ }
+ .cofre-personal-vault-link {
+   display: flex;
+@@ -524,7 +524,7 @@
+   padding: 7px 9px;
+   background: transparent;
+   border: 0;
+-  color: #f0f1f3;
++  color: #efe5d4;
+   font: 500 12px Inter;
+   text-align: left;
+   > span:last-child {
+@@ -544,7 +544,7 @@
+   flex: none;
+   background: transparent;
+   border: 0;
+-  color: #c4c6cd;
++  color: #cbbeb0;
+   width: 28px;
+   height: 30px;
+   border-radius: 4px;
+@@ -574,8 +574,8 @@
+ }
+ app-cofre-vaults-dialog bit-dialog > section {
+   max-width: 480px !important;
+-  background: #262626 !important;
+-  border: 1px solid #414141 !important;
++  background: #1d1917 !important;
++  border: 1px solid #342d29 !important;
+   border-radius: 13px !important;
+ }
+ .cofre-create-vault {
+@@ -601,22 +601,22 @@ app-cofre-vaults-dialog bit-dialog > section {
+   gap: 8px;
+   border: 0;
+   border-radius: 5px;
+-  color: #add0f4;
++  color: #efdbb2;
+   background: transparent;
+   font: 500 13px Inter;
+   padding: 7px 10px;
+ }
+ .cofre-icon-toggle:hover {
+-  background: #373737;
++  background: #2b2522;
+ }
+ .cofre-vault-icon-grid {
+   display: grid;
+   grid-template-columns: repeat(6, minmax(0, 1fr));
+   gap: 7px;
+   padding: 12px;
+-  border: 1px solid #494949;
++  border: 1px solid #3b342f;
+   border-radius: 9px;
+-  background: #202124;
++  background: #1a1614;
+   margin: -12px 0 22px;
+   max-height: 260px;
+   overflow: auto;
+@@ -636,11 +636,11 @@ app-cofre-vaults-dialog bit-dialog > section {
+     }
+   }
+   button:hover {
+-    background: #373942;
++    background: #2f2925;
+   }
+   button[aria-pressed="true"] {
+-    border-color: #8abafd;
+-    background: #2b405a;
++    border-color: #ead09d;
++    background: #5a4a2b;
+   }
+ }
+ .cofre-create-vault > label {
+@@ -648,11 +648,11 @@ app-cofre-vaults-dialog bit-dialog > section {
+   align-items: center;
+   gap: 7px;
+   font: 600 13px Inter;
+-  color: #e9e9ef;
++  color: #eadfcf;
+   margin: 18px 0 9px;
+   span {
+     font: 400 11px Inter;
+-    color: #969aa5;
++    color: #a19387;
+   }
+ }
+ .cofre-create-vault > input,
+@@ -661,10 +661,10 @@ app-cofre-vaults-dialog bit-dialog > section {
+   width: 100%;
+   min-height: 42px;
+   padding: 11px 13px;
+-  background: #212121;
+-  border: 1px solid #64666d;
++  background: #191614;
++  border: 1px solid #5b5049;
+   border-radius: 7px;
+-  color: #f3f3f6;
++  color: #f2e8d7;
+   font: 400 14px/1.5 Inter;
+   box-sizing: border-box;
+ }
+@@ -674,7 +674,7 @@ app-cofre-vaults-dialog bit-dialog > section {
+ }
+ .cofre-vault-local-hint {
+   font: 400 11px/1.5 Inter;
+-  color: #9c9ea8;
++  color: #a89a8d;
+   margin: 13px 0 0;
+ }
+ .cofre-vault-error {
+@@ -690,10 +690,10 @@ app-cofre-vaults-dialog bit-dialog > section {
+   button {
+     height: 34px;
+     padding: 0 14px;
+-    border: 1px solid #62646a;
++    border: 1px solid #584e47;
+     border-radius: 6px;
+-    background: #303030;
+-    color: #eee;
++    background: #25201d;
++    color: #ece2d1;
+     font: 500 13px Inter;
+   }
+   button:disabled {
+@@ -711,18 +711,18 @@ app-cofre-vaults-dialog bit-dialog > section {
+ /* Colorful icons and explicit visual selection for item editing. */
+ .cofre-vault-art img { width: 68%; height: 68%; object-fit: contain; }
+ .cofre-icon-editor { margin: 16px 0 22px; }
+-.cofre-icon-editor-label { display: block; margin-bottom: 8px; color: #c8ccd3; font-size: 13px; font-weight: 600; }
+-.cofre-icon-editor-toggle { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 9px 12px; color: #f0f1f3; background: #292b30; border: 1px solid #51545b; border-radius: 9px; text-align: left; }
+-.cofre-icon-editor-toggle:hover:not(:disabled) { background: #34373c; border-color: #8e9cab; }
++.cofre-icon-editor-label { display: block; margin-bottom: 8px; color: #d0c3b4; font-size: 13px; font-weight: 600; }
++.cofre-icon-editor-toggle { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 9px 12px; color: #efe5d4; background: #221d1b; border: 1px solid #483e39; border-radius: 9px; text-align: left; }
++.cofre-icon-editor-toggle:hover:not(:disabled) { background: #2c2622; border-color: #a19387; }
+ .cofre-icon-editor-toggle img, .cofre-icon-editor-toggle > .bwi { width: 32px; height: 32px; object-fit: contain; font-size: 26px; }
+-.cofre-icon-editor-action { margin-left: auto; color: #8cc4ff; font-size: 12px; white-space: nowrap; }
+-.cofre-item-icon-picker { display: grid; grid-template-columns: repeat(auto-fill,minmax(92px,1fr)); gap: 8px; max-height: 260px; overflow: auto; padding: 10px; margin-top: 8px; background: #222428; border: 1px solid #4b4f57; border-radius: 9px; }
+-.cofre-item-icon-option { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 76px; padding: 8px 4px; border: 1px solid transparent; border-radius: 8px; background: #303238; color: #e9eaed; font-size: 11px; line-height: 1.2; text-align: center; }
+-.cofre-item-icon-option:hover, .cofre-item-icon-option[aria-pressed=true] { background: #334b64; border-color: #6aaaf5; }
++.cofre-icon-editor-action { margin-left: auto; color: #ebd2a0; font-size: 12px; white-space: nowrap; }
++.cofre-item-icon-picker { display: grid; grid-template-columns: repeat(auto-fill,minmax(92px,1fr)); gap: 8px; max-height: 260px; overflow: auto; padding: 10px; margin-top: 8px; background: #1c1816; border: 1px solid #433a35; border-radius: 9px; }
++.cofre-item-icon-option { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 76px; padding: 8px 4px; border: 1px solid transparent; border-radius: 8px; background: #28231f; color: #e9dfcf; font-size: 11px; line-height: 1.2; text-align: center; }
++.cofre-item-icon-option:hover, .cofre-item-icon-option[aria-pressed=true] { background: #645433; border-color: #e3c17c; }
+ .cofre-item-icon-option img { width: 30px; height: 30px; object-fit: contain; }
+ .cofre-item-icon-option .bwi { font-size: 25px; }
+ 
+ /* Tooltips must remain readable when the desktop dark theme changes text variables. */
+-.bit-tooltip-container .bit-tooltip { background: #f4f5f7 !important; color: #20242a !important; }
+-.bit-tooltip-container::before { background: linear-gradient(135deg, transparent 50%, #f4f5f7 50%) !important; }
+-.bit-tooltip-container::after { background: #f4f5f7 !important; }
++.bit-tooltip-container .bit-tooltip { background: #f3e9d8 !important; color: #1c1816 !important; }
++.bit-tooltip-container::before { background: linear-gradient(135deg, transparent 50%, #f3e9d8 50%) !important; }
++.bit-tooltip-container::after { background: #f3e9d8 !important; }
+diff --git a/apps/desktop/src/scss/cofre-forms.scss b/apps/desktop/src/scss/cofre-forms.scss
+index d949bc0..106c0e0 100644
+--- a/apps/desktop/src/scss/cofre-forms.scss
++++ b/apps/desktop/src/scss/cofre-forms.scss
+@@ -1,8 +1,8 @@
+ /* Campos nativos: coluna de edição, mesma paleta e escala das telas de leitura. */
+ bit-dialog{
+- >section{background:#262626!important;color:#f5f5f5!important;border-color:#505050!important;border-radius:10px!important;}
+- [bitDialogTitle]{font:600 18px/1.3 Inter!important;color:#f5f5f5!important;}
+- >section>header,>section>footer{background:#262626!important;border-color:#414141!important;}
++ >section{background:#1d1917!important;color:#f3e9d8!important;border-color:#423a34!important;border-radius:10px!important;}
++ [bitDialogTitle]{font:600 18px/1.3 Inter!important;color:#f3e9d8!important;}
++ >section>header,>section>footer{background:#1d1917!important;border-color:#342d29!important;}
+  button[buttontype=secondary]{border-radius:5px!important;}
+ }
+ bit-dialog:has(vault-cipher-form){
+@@ -10,12 +10,12 @@ bit-dialog:has(vault-cipher-form){
+  vault-cipher-form{display:block;container-type:inline-size;container-name:cofre-form;}
+  vault-cipher-form section{margin-bottom:24px!important;}
+  vault-cipher-form bit-section-header{padding:0 0 8px!important;margin:0!important;}
+- vault-cipher-form bit-section-header h2{font:600 12px/1.4 Inter!important;color:#adadad!important;}
+- vault-cipher-form bit-card{display:block!important;background:#303030!important;border:1px solid #444!important;border-radius:8px!important;padding:16px!important;box-shadow:none!important;}
++ vault-cipher-form bit-section-header h2{font:600 12px/1.4 Inter!important;color:#b3a598!important;}
++ vault-cipher-form bit-card{display:block!important;background:#25201d!important;border:1px solid #372f2b!important;border-radius:8px!important;padding:16px!important;box-shadow:none!important;}
+  vault-cipher-form bit-form-field{margin-bottom:16px!important;min-width:0;}
+  vault-cipher-form bit-form-field:last-child{margin-bottom:0!important;}
+- vault-cipher-form bit-label{font:400 12px/1.3 Inter!important;color:#bbb!important;}
+- vault-cipher-form input:not([type=checkbox]),vault-cipher-form textarea{font:400 14px/1.5 Inter!important;color:#f5f5f5!important;}
++ vault-cipher-form bit-label{font:400 12px/1.3 Inter!important;color:#c0b2a5!important;}
++ vault-cipher-form input:not([type=checkbox]),vault-cipher-form textarea{font:400 14px/1.5 Inter!important;color:#f3e9d8!important;}
+  vault-cipher-form input:not([type=checkbox]){min-height:36px!important;}
+  vault-cipher-form bit-select button{min-height:38px!important;}
+  vault-cipher-form textarea{min-height:148px!important;resize:vertical!important;}
+diff --git a/apps/desktop/src/scss/cofre-navigation.scss b/apps/desktop/src/scss/cofre-navigation.scss
+index b4d9c59..67856a5 100644
+--- a/apps/desktop/src/scss/cofre-navigation.scss
++++ b/apps/desktop/src/scss/cofre-navigation.scss
+@@ -1,29 +1,29 @@
+ /* Navegação baseada no print do usuário; entradas representam recursos reais do Bitwarden. */
+ .cofre-desktop {
+- .cofre-space-heading{min-height:52px;display:flex;align-items:center;gap:10px;padding:8px 13px;border-bottom:1px solid #34373b;margin-bottom:22px;strong{display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12px/1.3 Inter;}small{display:block;color:#a7aab0;font-size:10px;margin-top:2px;}}
++ .cofre-space-heading{min-height:52px;display:flex;align-items:center;gap:10px;padding:8px 13px;border-bottom:1px solid #2c2522;margin-bottom:22px;strong{display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12px/1.3 Inter;}small{display:block;color:#b1a396;font-size:10px;margin-top:2px;}}
+  .cofre-primary-navigation{display:block;margin-bottom:24px;}
+  #bit-side-nav .cofre-primary-navigation bit-nav-item{margin:3px 0;}
+  #bit-side-nav .cofre-primary-navigation [data-testid=nav-item-container]{height:34px!important;}
+- #bit-side-nav .cofre-nav-profile [data-testid=nav-item-container] :is(i,bit-icon){color:#a7d3ff!important;}
+- #bit-side-nav .cofre-nav-all [data-testid=nav-item-container] :is(i,bit-icon){color:#a6bbc7!important;}
++ #bit-side-nav .cofre-nav-profile [data-testid=nav-item-container] :is(i,bit-icon){color:#f0ddb6!important;}
++ #bit-side-nav .cofre-nav-all [data-testid=nav-item-container] :is(i,bit-icon){color:#c7bca6!important;}
+  #bit-side-nav .cofre-nav-favorite [data-testid=nav-item-container] :is(i,bit-icon){color:#ff9a21!important;}
+- #bit-side-nav .cofre-nav-watchtower [data-testid=nav-item-container] :is(i,bit-icon){color:#a3b0bb!important;}
++ #bit-side-nav .cofre-nav-watchtower [data-testid=nav-item-container] :is(i,bit-icon){color:#b5a89a!important;}
+  #bit-side-nav .cofre-nav-developer [data-testid=nav-item-container] :is(i,bit-icon){color:#38bac5!important;}
+- .cofre-section-heading{display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 15px;height:30px;color:#b8bbc1;font:650 10px Inter;letter-spacing:.025em;button{display:grid;place-items:center;width:24px;height:24px;background:transparent;border:0;border-radius:4px;color:#bfc3ca;font-size:13px;}button:hover{background:#34373b;color:#fff;}}
++ .cofre-section-heading{display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 15px;height:30px;color:#c1b3a5;font:650 10px Inter;letter-spacing:.025em;button{display:grid;place-items:center;width:24px;height:24px;background:transparent;border:0;border-radius:4px;color:#c8bbac;font-size:13px;}button:hover{background:#2c2522;color:#fcf2e0;}}
+  .cofre-vaults-section{margin:0 0 6px;}
+  #bit-side-nav .cofre-organizations .cofre-all-vaults [data-testid=nav-item-container]{background:transparent!important;}
+- #bit-side-nav .cofre-organizations .cofre-all-vaults [data-testid=nav-item-container]:hover{background:#34373b!important;}
++ #bit-side-nav .cofre-organizations .cofre-all-vaults [data-testid=nav-item-container]:hover{background:#2c2522!important;}
+  #bit-side-nav .cofre-vault-entry [data-testid=nav-item-container] :is(i,bit-icon),
+  #bit-side-nav .cofre-colored-vaults app-folder-filter [data-testid=nav-item-container] :is(i,bit-icon).bwi-folder,
+  #bit-side-nav app-collection-filter [data-testid=nav-item-container] :is(i,bit-icon){display:inline-grid;place-items:center;width:14px;height:14px;line-height:14px;border-radius:50%;font-size:10px!important;color:var(--cofre-vault-accent,#a995e8)!important;background:color-mix(in srgb,var(--cofre-vault-accent,#a995e8) 19%,transparent);}
+- #bit-side-nav .cofre-vault-entry:nth-child(6n+2){--cofre-vault-accent:#9cb8d0;}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n+2){--cofre-vault-accent:#d0bf9c;}
+  #bit-side-nav .cofre-vault-entry:nth-child(6n+3){--cofre-vault-accent:#c39be1;}
+  #bit-side-nav .cofre-vault-entry:nth-child(6n+4){--cofre-vault-accent:#57c7c0;}
+  #bit-side-nav .cofre-vault-entry:nth-child(6n+5){--cofre-vault-accent:#e7b56b;}
+  #bit-side-nav .cofre-vault-entry:nth-child(6n){--cofre-vault-accent:#dd91ae;}
+  .cofre-folder-nav{margin-top:8px;}
+  #bit-side-nav .cofre-folder-nav>bit-nav-item [data-testid=nav-item-interactive]{font-size:10px!important;text-transform:none;}
+- .cofre-secondary-navigation{border-top:1px solid #34373b;margin:18px 5px 0;padding-top:8px;}
++ .cofre-secondary-navigation{border-top:1px solid #2c2522;margin:18px 5px 0;padding-top:8px;}
+  .cofre-tools{margin-top:8px;}
+  &:has(app-cofre-profile),&:has(app-cofre-security){
+   >div.tw-grid{grid-template-columns:268px minmax(0,1fr) 0!important;}
+@@ -34,24 +34,24 @@
+   .cofre-space-heading{display:none;}.cofre-section-heading>span{display:none;}.cofre-section-heading{justify-content:center;padding:0;}
+  }
+  .cofre-overview{max-width:1120px;margin:0 auto;padding:42px 48px 48px;}
+- .cofre-page-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px;h1{font:600 28px/1.2 Inter;letter-spacing:-.025em;margin:10px 0!important;}p{font:400 13px/1.6 Inter;color:#aaa;margin:0!important;}}
+- .cofre-eyebrow{font:600 10px Inter;color:#a6b0bc;letter-spacing:.08em;display:flex;align-items:center;gap:7px;i{color:#8cbef9;font-size:14px;}}
+- .cofre-neutral-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:32px;padding:7px 12px;border:1px solid #505050;border-radius:6px;background:#333;color:#eee;font:500 12px Inter;white-space:nowrap;&:hover{background:#414141;}}
+- .cofre-review-summary{display:flex;align-items:center;gap:8px;color:#bfc3c8;font-size:12px;margin:0 0 18px;}
+- .cofre-local-badge{display:inline-flex;align-items:center;border:1px solid #3e5350;color:#9dcec4;background:#293734;border-radius:5px;padding:4px 7px;font:500 10px Inter;white-space:nowrap;margin-left:auto;}
++ .cofre-page-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px;h1{font:600 28px/1.2 Inter;letter-spacing:-.025em;margin:10px 0!important;}p{font:400 13px/1.6 Inter;color:#b0a396;margin:0!important;}}
++ .cofre-eyebrow{font:600 10px Inter;color:#b7a99b;letter-spacing:.08em;display:flex;align-items:center;gap:7px;i{color:#ead09b;font-size:14px;}}
++ .cofre-neutral-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:32px;padding:7px 12px;border:1px solid #423a34;border-radius:6px;background:#28221f;color:#ece2d1;font:500 12px Inter;white-space:nowrap;&:hover{background:#342d29;}}
++ .cofre-review-summary{display:flex;align-items:center;gap:8px;color:#c7baac;font-size:12px;margin:0 0 18px;}
++ .cofre-local-badge{display:inline-flex;align-items:center;border:1px solid #3d3530;color:#9dcec4;background:#27211e;border-radius:5px;padding:4px 7px;font:500 10px Inter;white-space:nowrap;margin-left:auto;}
+  .cofre-health-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px;}
+- .cofre-health-card{text-align:left;border:1px solid #424242;border-radius:8px;padding:18px 16px;background:#303030;min-width:0;color:#eee;position:relative;strong{display:block;font:600 32px Inter;margin:14px 0 12px;}h2{font:600 13px/1.3 Inter;margin:0 0 6px!important;}p{font:400 11px/1.5 Inter;color:#b4b4b4;margin:0!important;min-height:33px;}&:hover{background:#363636;}&[aria-pressed=true]{border-color:#79a8de;box-shadow:inset 0 0 0 1px #79a8de;}}
+- .cofre-health-icon{width:28px;height:28px;display:grid;place-items:center;background:#3b4653;color:#b1d2f8;border-radius:7px;font-size:16px;}
+- .cofre-health-card:nth-child(2) .cofre-health-icon{background:#4b3d32;color:#efc598;}.cofre-health-card:nth-child(3) .cofre-health-icon{background:#49394b;color:#dcb4df;}.cofre-health-card:nth-child(4) .cofre-health-icon{background:#35473f;color:#a8cdb7;}
+- .cofre-review-items{border:1px solid #424242;border-radius:8px;overflow:hidden;>header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #414141;h2{font:600 14px Inter;margin:0!important;}span{font-size:11px;color:#aaa;}}}
+- .cofre-page-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:220px;padding:36px 24px;color:#bbb;>i{font-size:30px;color:#858f9b;margin-bottom:16px;}h2,h3{font:600 16px/1.4 Inter;color:#e2e2e2;margin:0 0 8px!important;}p{font:400 12px/1.6 Inter;margin:0!important;max-width:420px;}a{color:#99c6ff;font-size:12px;margin-top:16px;}}
+- .cofre-review-row{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #393939;color:#eee;text-decoration:none;font-size:13px;>span:first-of-type{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.cofre-row-action{margin-left:auto;white-space:nowrap;color:#9bc6fa;font-size:11px;}&:hover{background:#333;}}
+- .cofre-page-footnote{font:400 11px/1.6 Inter;color:#999;margin:18px 0 0!important;}
++ .cofre-health-card{text-align:left;border:1px solid #352e2a;border-radius:8px;padding:18px 16px;background:#25201d;min-width:0;color:#ece2d1;position:relative;strong{display:block;font:600 32px Inter;margin:14px 0 12px;}h2{font:600 13px/1.3 Inter;margin:0 0 6px!important;}p{font:400 11px/1.5 Inter;color:#baac9e;margin:0!important;min-height:33px;}&:hover{background:#2a2421;}&[aria-pressed=true]{border-color:#debc79;box-shadow:inset 0 0 0 1px #debc79;}}
++ .cofre-health-icon{width:28px;height:28px;display:grid;place-items:center;background:#39322d;color:#f0deb9;border-radius:7px;font-size:16px;}
++ .cofre-health-card:nth-child(2) .cofre-health-icon{background:#312b27;color:#efc598;}.cofre-health-card:nth-child(3) .cofre-health-icon{background:#37302b;color:#dcb4df;}.cofre-health-card:nth-child(4) .cofre-health-icon{background:#322b27;color:#a8cdb7;}
++ .cofre-review-items{border:1px solid #352e2a;border-radius:8px;overflow:hidden;>header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #342d29;h2{font:600 14px Inter;margin:0!important;}span{font-size:11px;color:#b0a396;}}}
++ .cofre-page-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:220px;padding:36px 24px;color:#c0b2a5;>i{font-size:30px;color:#8e8176;margin-bottom:16px;}h2,h3{font:600 16px/1.4 Inter;color:#e2d7c7;margin:0 0 8px!important;}p{font:400 12px/1.6 Inter;margin:0!important;max-width:420px;}a{color:#edd7ab;font-size:12px;margin-top:16px;}}
++ .cofre-review-row{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #2d2723;color:#ece2d1;text-decoration:none;font-size:13px;>span:first-of-type{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.cofre-row-action{margin-left:auto;white-space:nowrap;color:#edd6a8;font-size:11px;}&:hover{background:#28221f;}}
++ .cofre-page-footnote{font:400 11px/1.6 Inter;color:#9c8e83;margin:18px 0 0!important;}
+  .cofre-profile-page{max-width:900px;}
+- .cofre-profile-card{border:1px solid #424242;border-radius:8px;background:#2e2e2e;padding:22px 24px;}
+- .cofre-profile-identity{display:flex;align-items:center;gap:16px;padding:0 0 18px;border-bottom:1px solid #414141;app-account-switcher-v2{min-width:0;flex:1;}button{padding:0!important;}small{font-size:11px;}}
+- .cofre-profile-card dl{margin:4px 0 0;>div{display:grid;grid-template-columns:160px minmax(0,1fr);padding:14px 0;border-bottom:1px solid #3b3b3b;gap:16px;>dt{font-size:12px;color:#aaa;}dd{font-size:13px;margin:0;overflow-wrap:anywhere;}&:last-child{border:0;padding-bottom:0;}}}
+- .cofre-profile-actions{margin-top:30px;>h2{font:600 13px Inter;color:#bfc3c8;margin:0 0 12px!important;}a,button{width:100%;display:flex;align-items:center;gap:14px;background:transparent;color:#eee;text-align:left;text-decoration:none;border:0;border-bottom:1px solid #3e3e3e;padding:18px 0;>i:first-child{font-size:20px;color:#9cbada;}span{flex:1;}strong{display:block;font-size:13px;font-weight:500;}small{display:block;font-size:11px;color:#aaa;margin-top:5px;}&:hover{background:#2e2e2e;}}}
++ .cofre-profile-card{border:1px solid #352e2a;border-radius:8px;background:#241f1c;padding:22px 24px;}
++ .cofre-profile-identity{display:flex;align-items:center;gap:16px;padding:0 0 18px;border-bottom:1px solid #342d29;app-account-switcher-v2{min-width:0;flex:1;}button{padding:0!important;}small{font-size:11px;}}
++ .cofre-profile-card dl{margin:4px 0 0;>div{display:grid;grid-template-columns:160px minmax(0,1fr);padding:14px 0;border-bottom:1px solid #2f2825;gap:16px;>dt{font-size:12px;color:#b0a396;}dd{font-size:13px;margin:0;overflow-wrap:anywhere;}&:last-child{border:0;padding-bottom:0;}}}
++ .cofre-profile-actions{margin-top:30px;>h2{font:600 13px Inter;color:#c7baac;margin:0 0 12px!important;}a,button{width:100%;display:flex;align-items:center;gap:14px;background:transparent;color:#ece2d1;text-align:left;text-decoration:none;border:0;border-bottom:1px solid #312b27;padding:18px 0;>i:first-child{font-size:20px;color:#dac59c;}span{flex:1;}strong{display:block;font-size:13px;font-weight:500;}small{display:block;font-size:11px;color:#b0a396;margin-top:5px;}&:hover{background:#241f1c;}}}
+ }
+ @media(max-width:1100px){.cofre-desktop .cofre-overview{padding:28px;}.cofre-desktop .cofre-health-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+ @media(max-width:760px){.cofre-desktop .cofre-page-heading{align-items:flex-start;flex-direction:column;gap:12px;}.cofre-desktop .cofre-overview{padding:20px;}.cofre-desktop .cofre-profile-card dl>div{grid-template-columns:1fr;gap:6px;}.cofre-desktop .cofre-review-summary{flex-wrap:wrap;}}
