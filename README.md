@@ -54,9 +54,10 @@ arte e gere de novo.
 No GitHub: **Actions → Compilar desktop → Run workflow**. Uns 25 minutos numa máquina Windows do
 GitHub; sai o artefato `Smaug-Portable-<versão>.exe` com o `.sha256`. Nada para instalar no PC.
 
-**Servidor já configurado (opcional):** crie a variável de repositório `SMAUG_SERVIDOR`
-(Settings → Secrets and variables → Actions → Variables) com o endereço, por exemplo
-`https://cofre.exemplo.com`. Sem ela, o app pede o servidor na tela de entrada.
+**Servidor já configurado (opcional):** crie o **segredo** de repositório `SMAUG_SERVIDOR`
+(Settings → Secrets and variables → Actions → Secrets) com o endereço, por exemplo
+`https://cofre.exemplo.com`. Como segredo, ele sai mascarado nos logs. Sem ele, o app pede o
+servidor na tela de entrada.
 
 Atenção: em repositório **público**, os artefatos podem ser baixados por qualquer pessoa. Para não
 publicar o endereço do seu servidor dentro do `.exe`, compile num repositório **privado** que
@@ -71,7 +72,8 @@ jobs:
     uses: Ragor9/smaug-desktop/.github/workflows/compilar-desktop.yml@main
     with:
       repositorio: Ragor9/smaug-desktop
-      servidor: ${{ vars.SMAUG_SERVIDOR }}
+    secrets:
+      SMAUG_SERVIDOR: ${{ secrets.SMAUG_SERVIDOR }}
 ```
 
 ## Usar

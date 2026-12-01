@@ -12,8 +12,8 @@ ele fica no topo do README.
 
 - Escrever em **português do Brasil**, explicando em linguagem simples.
 - **Repositório público.** Nenhum segredo, nenhum dado pessoal, nenhum endereço de servidor real:
-  o servidor padrão entra só na compilação (variável `SMAUG_SERVIDOR` ou entrada `servidor`) e
-  nunca aparece no log.
+  o servidor padrão entra só na compilação, pelo **segredo** `SMAUG_SERVIDOR` (mascarado nos
+  logs; variável ou entrada aparecem no log).
 - **Só interface.** Não mexer em criptografia, login, sincronização, autopreenchimento nem nas
   chamadas de rede do Bitwarden. Nenhuma chamada de rede nova, nenhuma dependência nova
   (`package-lock.json` oficial intocado), nenhum `innerHTML` com conteúdo do cofre. Única

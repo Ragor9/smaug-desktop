@@ -3,20 +3,15 @@
 # Sem assinatura digital e sem atualização automática. Saída: Smaug-Portable (um .exe que roda
 # sem instalar) e o SHA-256 dele, como artefato da execução.
 #
-# Servidor padrão (opcional): variável de repositório SMAUG_SERVIDOR (ex.: https://cofre.exemplo.com)
-# ou, chamado de outro repositório (workflow_call), a entrada "servidor". Sem ela, o app pede o
-# servidor na tela de entrada, como o Bitwarden.
+# Servidor padrão (opcional): segredo de repositório SMAUG_SERVIDOR (ex.: https://cofre.exemplo.com);
+# chamado de outro repositório (workflow_call), o segredo SMAUG_SERVIDOR dele. Como segredo, o
+# endereço sai mascarado (***) nos logs. Sem ele, o app pede o servidor na tela de entrada.
 name: Compilar desktop
 
 on:
   workflow_dispatch:
   workflow_call:
     inputs:
-      servidor:
-        description: Endereço do servidor (https://...) já configurado no app
-        type: string
-        required: false
-        default: ""
       repositorio:
         description: Repositório com os patches (padrão, o que chama)
         type: string
@@ -27,6 +22,10 @@ on:
         type: string
         required: false
         default: ""
+    secrets:
+      SMAUG_SERVIDOR:
+        description: Endereço do servidor (https://...) já configurado no app
+        required: false
 
 permissions:
   contents: read
@@ -80,7 +79,7 @@ jobs:
       - name: Servidor padrão
         working-directory: clients
         env:
-          SERVIDOR: ${{ inputs.servidor || vars.SMAUG_SERVIDOR }}
+          SERVIDOR: ${{ secrets.SMAUG_SERVIDOR }}
         run: |
           $arquivo = "apps/desktop/src/app/services/init.service.ts"
           if (-not $env:SERVIDOR) { Write-Host "Sem servidor padrão: o app pede na tela de entrada."; exit 0 }
@@ -88,7 +87,7 @@ jobs:
           $texto = [IO.File]::ReadAllText($arquivo)
           if (-not $texto.Contains("__SMAUG_SERVIDOR__")) { throw "Marcador não encontrado em $arquivo" }
           [IO.File]::WriteAllText($arquivo, $texto.Replace("__SMAUG_SERVIDOR__", $env:SERVIDOR.TrimEnd('/')))
-          Write-Host "Servidor padrão configurado (endereço não exibido no log)."
+          Write-Host "Servidor padrão configurado."
 
       - name: Preparar o Node
         # actions/setup-node v7.0.0, preso pelo commit
