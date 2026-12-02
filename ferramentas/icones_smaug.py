@@ -11,7 +11,8 @@ O que muda (só interface; nada de cofre, criptografia, login, sincronização o
 - cofres: seis moedas no lugar das seis cores lilás/azul/turquesa da barra lateral, mantendo a
   posição (slot) de cada cofre; as 24 cores do catálogo de ícones de cofre viram a moeda de
   tom mais próximo (tabela impressa ao rodar);
-- ícone padrão da lista de cofres: o baú fechado (vault-icons/vault.svg);
+- ícone padrão da lista de cofres e baú da tela de entrada: o baú fechado de frente
+  (vault-icons/vault.svg e vault.icon.ts);
 - Torre de vigia: chave de acesso e relógio de areia no lugar dos glifos, e o tom roxo vira tesouro;
 - armazenamento (novo ícone "NAS") e firewall (pfSense) em ouro e pedra.
 """
@@ -229,6 +230,20 @@ def main(pasta, codigo):
   }
 ''', 1),
     ])
+
+    # --- Tela de entrada: o baú novo (de frente) no lugar do baú em três quartos do 0004 ------------
+    bau = svg_conferido(pasta / "icone-cofre-padrao.svg")
+    bau = re.sub(r"\s*\n\s*", "", bau.strip())  # uma linha só, como o logo do 0004
+    bau = re.sub(r"(<svg\b[^>]*>)", lambda m: m.group(1) + "<title>Smaug</title>", bau, count=1)
+    assert chr(96) not in bau and "${" not in bau
+    p_bau = codigo / "libs/assets/src/svg/svgs/vault.icon.ts"
+    ts = p_bau.read_bytes().decode("utf-8")
+    ts_novo, n = re.subn(r"<svg\b.*</svg>", lambda m: bau, ts, count=1, flags=re.S)
+    assert n == 1, "svg do baú de entrada não encontrado"
+    ts_novo = ts_novo.replace("marca/icone-bau.svg (gerado por ferramentas/marca_smaug.py)",
+                              "marca/icones/icone-cofre-padrao.svg (gerado por ferramentas/icones_smaug.py)", 1)
+    p_bau.write_bytes(ts_novo.encode("utf-8"))
+    print("editado: libs/assets/src/svg/svgs/vault.icon.ts")
 
     # --- Armazenamento: o NAS ganha ícone próprio (o nas.svg do João existia mas nada o usava) ----
     editar(codigo, "libs/common/src/vault/icon/cofre-item-style.ts", [

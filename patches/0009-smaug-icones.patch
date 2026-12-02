@@ -188,6 +188,19 @@ index 4bc256d..20fba0b 100644
    }
  
    protected async manageVaults(){
+diff --git a/libs/assets/src/svg/svgs/vault.icon.ts b/libs/assets/src/svg/svgs/vault.icon.ts
+index 2d6eef6..dfe0a68 100644
+--- a/libs/assets/src/svg/svgs/vault.icon.ts
++++ b/libs/assets/src/svg/svgs/vault.icon.ts
+@@ -1,6 +1,6 @@
+ import { svg } from "../svg";
+ 
+-// Smaug: arte em marca/icone-bau.svg (gerado por ferramentas/marca_smaug.py).
++// Smaug: arte em marca/icones/icone-cofre-padrao.svg (gerado por ferramentas/icones_smaug.py).
+ export const VaultIcon = svg`
+-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><title>Smaug</title><g stroke="#0F0D0C" stroke-linejoin="round" stroke-width="3"><path fill="#8A5F0A" d="M6 46q0-28 18-29l46-4q17-1 20 23v33L78 80l-67 4-4-5Z"/><path fill="#6E4B08" d="M78 46q0-23-11-31 19-7 23 21v33L78 80Z"/><path fill="#3A302A" d="M16 46q0-21 11-29l9-1Q24 26 24 45l1 34-8 1Zm44-3q0-18-9-28l9-1q10 10 10 28l1 35-9 1Z"/><path fill="#3A302A" d="m6 44 72-5 12-7v7l-12 8-72 5Z"/><path fill="#6E4B08" stroke="none" d="m28 67 31-2v3l-31 2Z"/><path fill="#3A302A" d="m8 71 13 11-10 1-3-4Zm55 9 15-13 11-6v8L78 80Z"/><path fill="#D4A23A" d="m33 37 17-1 6 5v16l-5 7-11 1-8-6V43Z"/></g><path fill="#E8BE5C" d="m35 43 2-4 13-1 3 3Z"/><path fill="#0F0D0C" d="M48 48a4 4 0 1 0-6 3.5L40.5 58l7-.5-1.6-6.4Q48 50 48 48"/></svg>
++  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><title>Smaug</title><g stroke="#0F0D0C" stroke-width="3" stroke-linejoin="round"><path fill="#8A5F0A" d="M7 43h82v32l-4 5H11l-4-5Z"/><path fill="#6E4B08" stroke="none" d="M9 68h78v6l-4 4H13l-4-4Z"/><path fill="#D4A23A" d="M5 43q0-25 15-25h56q15 0 15 25v5H5Z"/><path fill="#E8BE5C" stroke="none" d="M31 21h34v4H31Z"/><path fill="#3A302A" d="M14 44q0-17 8-26h10q-8 10-8 26v33H14Zm58 0q0-16-8-26h10q8 9 8 26v33H72Z"/><path fill="#8A5F0A" d="M5 42h86v8H5Z"/><path fill="#D4A23A" d="M37 39h22v16l-5 7H42l-5-7Z"/><path fill="#0F0D0C" stroke="none" d="M52 47a4 4 0 1 0-6 3.5L44 56h8l-2-5.5q2-1 2-3.5Z"/><path fill="#3A302A" d="M8 68h7l8 11H12l-4-4Zm80 0h-7l-8 11h11l4-4Z"/></g></svg>
+ `;
 diff --git a/libs/common/src/vault/icon/cofre-item-style.ts b/libs/common/src/vault/icon/cofre-item-style.ts
 index 8eb1e73..64c08ad 100644
 --- a/libs/common/src/vault/icon/cofre-item-style.ts
