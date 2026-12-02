@@ -23,8 +23,12 @@ ele fica no topo do README.
   (aplicados em ordem de nome) e arquivos binários em `extras/` e `extras-smaug/`, no caminho do
   código oficial.
 - `0001`, `0002` e `extras/` são do João: não editar.
-- `0003`, `0004`, `0008` e `extras-smaug/` são **gerados** pelos scripts de `ferramentas/` a
+- `0003`, `0004`, `0008`, `0009` e `extras-smaug/` são **gerados** pelos scripts de `ferramentas/` a
   partir de `marca/`: mudar o script ou a arte e gerar de novo, em vez de editar o patch à mão.
+  O `0009` sai de `ferramentas/icones_smaug.py` (arte final em `marca/icones/`): rodar sobre o
+  código oficial com `0001` a `0008` e os extras aplicados, e o `git diff` vira o patch. Os SVG que
+  trocam arquivos do João (`nas.svg`, `pfsense.svg`) vão por `extras-smaug/`, que o workflow
+  copia por último.
 - Ao trocar a versão do Bitwarden: atualizar `BITWARDEN_TAG` **e** `BITWARDEN_COMMIT` no workflow
   e conferir que todos os patches aplicam em ordem.
 - Actions presas por commit (SHA), não por tag.

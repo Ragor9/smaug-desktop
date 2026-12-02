@@ -1,0 +1,269 @@
+diff --git a/apps/desktop/src/app/cofre/cofre-security.component.html b/apps/desktop/src/app/cofre/cofre-security.component.html
+index 5474af0..ab2493c 100644
+--- a/apps/desktop/src/app/cofre/cofre-security.component.html
++++ b/apps/desktop/src/app/cofre/cofre-security.component.html
+@@ -55,8 +55,12 @@
+           [attr.data-tone]="rule.tone"
+           [class.cofre-watchtower-wide]="rule.id === 'passkeys' || rule.id === 'totpMissing'"
+         >
+-          <i [class]="'cofre-watermark bwi ' + rule.icon" aria-hidden="true"></i
+-          ><strong>{{ data.issues[rule.id].length }}</strong>
++          @if (rule.image) {
++            <img class="cofre-watermark" [src]="rule.image" alt="" aria-hidden="true" />
++          } @else {
++            <i [class]="'cofre-watermark bwi ' + rule.icon" aria-hidden="true"></i>
++          }
++          <strong>{{ data.issues[rule.id].length }}</strong>
+           <h2>{{ rule.title }}</h2>
+           <p>{{ rule.description }}</p>
+           <button
+diff --git a/apps/desktop/src/app/cofre/cofre-security.component.ts b/apps/desktop/src/app/cofre/cofre-security.component.ts
+index dc2db03..d05271e 100644
+--- a/apps/desktop/src/app/cofre/cofre-security.component.ts
++++ b/apps/desktop/src/app/cofre/cofre-security.component.ts
+@@ -33,6 +33,7 @@ export class CofreSecurityComponent {
+     id: HealthRule;
+     title: string;
+     icon: string;
++    image?: string;
+     description: string;
+     tone: string;
+   }[] = [
+@@ -61,16 +62,18 @@ export class CofreSecurityComponent {
+       id: "passkeys",
+       title: "Passkeys salvas",
+       icon: "bwi-passkey",
++      image: "images/cofre/vigia-passkey.svg",
+       description: "Contas que já possuem uma chave de acesso salva neste cofre.",
+-      tone: "purple",
++      tone: "treasure",
+     },
+     {
+       id: "totpMissing",
+       title: "Sem código 2FA salvo",
+       icon: "bwi-clock",
++      image: "images/cofre/vigia-2fa.svg",
+       description:
+         "Logins sem TOTP ou passkey no cofre. O segundo fator pode estar em outro aplicativo.",
+-      tone: "purple",
++      tone: "treasure",
+     },
+     {
+       id: "http",
+diff --git a/apps/desktop/src/scss/cofre-catalog.scss b/apps/desktop/src/scss/cofre-catalog.scss
+index 9a14566..934b80d 100644
+--- a/apps/desktop/src/scss/cofre-catalog.scss
++++ b/apps/desktop/src/scss/cofre-catalog.scss
+@@ -380,12 +380,17 @@ app-cofre-add-item bit-dialog > section > header {
+       color: #e38b64;
+     }
+   }
+-  .cofre-watchtower-card[data-tone="purple"] {
++  .cofre-watchtower-card[data-tone="treasure"] {
+     background: linear-gradient(150deg, #312a26, #28221f 70%);
+     .cofre-watermark {
+-      color: #c49fea;
++      color: #d4a23a;
+     }
+   }
++  .cofre-watchtower-card img.cofre-watermark {
++    width: 56px;
++    height: 56px;
++    opacity: 0.22;
++  }
+   .cofre-watchtower-card.cofre-watchtower-wide {
+     grid-column: span 3;
+   }
+diff --git a/apps/desktop/src/scss/cofre-desktop.scss b/apps/desktop/src/scss/cofre-desktop.scss
+index e4d6a1e..b142217 100644
+--- a/apps/desktop/src/scss/cofre-desktop.scss
++++ b/apps/desktop/src/scss/cofre-desktop.scss
+@@ -53,7 +53,7 @@ button:disabled{opacity:.5;}
+  #bit-side-nav button[data-testid=nav-group-collapse-arrow]{position:relative!important;}
+  .cofre-space-selector{margin:0 0 14px;border:0;border-bottom:1px solid #2c2522;background:transparent;}
+  .cofre-space-selector summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;list-style:none;cursor:pointer;strong{display:block;font-size:12px;line-height:1.3;font-weight:600;}small{display:block;font-size:11px;color:#b0a396;margin-top:3px;} >i{margin-left:auto;color:#c4b6a8;}}
+- .cofre-space-avatar{display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;border-radius:6px;background:#6e66ad;color:white;font-size:20px;}
++ .cofre-space-coin{display:block;flex-shrink:0;width:26px;height:26px;}
+  .cofre-space-selector app-organization-filter{display:block;padding:6px 0;border-top:1px solid #2c2522;}
+  .cofre-folder-nav{display:block;margin-top:24px;}
+  .cofre-folder-nav>bit-nav-item [data-testid=nav-item-interactive]{font-size:12px!important;text-transform:uppercase;color:#c3b6a7!important;font-weight:600!important;}
+diff --git a/apps/desktop/src/scss/cofre-details.scss b/apps/desktop/src/scss/cofre-details.scss
+index e88d5ba..a13d3a5 100644
+--- a/apps/desktop/src/scss/cofre-details.scss
++++ b/apps/desktop/src/scss/cofre-details.scss
+@@ -485,7 +485,7 @@
+ }
+ /* Cofres pessoais: ícone, nome e descrição, sem hierarquia de pastas na interface. */
+ .cofre-vault-art {
+-  --vault-color: #a998e5;
++  --vault-color: #d4a23a;
+   display: inline-grid;
+   place-items: center;
+   flex-shrink: 0;
+diff --git a/apps/desktop/src/scss/cofre-navigation.scss b/apps/desktop/src/scss/cofre-navigation.scss
+index 67856a5..949b7c2 100644
+--- a/apps/desktop/src/scss/cofre-navigation.scss
++++ b/apps/desktop/src/scss/cofre-navigation.scss
+@@ -15,12 +15,28 @@
+  #bit-side-nav .cofre-organizations .cofre-all-vaults [data-testid=nav-item-container]:hover{background:#2c2522!important;}
+  #bit-side-nav .cofre-vault-entry [data-testid=nav-item-container] :is(i,bit-icon),
+  #bit-side-nav .cofre-colored-vaults app-folder-filter [data-testid=nav-item-container] :is(i,bit-icon).bwi-folder,
+- #bit-side-nav app-collection-filter [data-testid=nav-item-container] :is(i,bit-icon){display:inline-grid;place-items:center;width:14px;height:14px;line-height:14px;border-radius:50%;font-size:10px!important;color:var(--cofre-vault-accent,#a995e8)!important;background:color-mix(in srgb,var(--cofre-vault-accent,#a995e8) 19%,transparent);}
+- #bit-side-nav .cofre-vault-entry:nth-child(6n+2){--cofre-vault-accent:#d0bf9c;}
+- #bit-side-nav .cofre-vault-entry:nth-child(6n+3){--cofre-vault-accent:#c39be1;}
+- #bit-side-nav .cofre-vault-entry:nth-child(6n+4){--cofre-vault-accent:#57c7c0;}
+- #bit-side-nav .cofre-vault-entry:nth-child(6n+5){--cofre-vault-accent:#e7b56b;}
+- #bit-side-nav .cofre-vault-entry:nth-child(6n){--cofre-vault-accent:#dd91ae;}
++ #bit-side-nav app-collection-filter [data-testid=nav-item-container] :is(i,bit-icon){display:inline-grid;place-items:center;width:14px;height:14px;line-height:14px;border-radius:50%;font-size:10px!important;color:var(--cofre-vault-accent,#a89f94)!important;background:color-mix(in srgb,var(--cofre-vault-accent,#a89f94) 19%,transparent);}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n+2){--cofre-vault-accent:#4f7ba3;}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n+3){--cofre-vault-accent:#e0533f;}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n+4){--cofre-vault-accent:#3e9a68;}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n+5){--cofre-vault-accent:#d4a23a;}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n){--cofre-vault-accent:#b3261e;}
++ /* Smaug: a bolinha vira a moeda do cofre (o glifo some; o ícone de aviso, no fim da linha, fica). */
++ #bit-side-nav .cofre-vault-entry [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]),
++ #bit-side-nav .cofre-colored-vaults app-folder-filter [data-testid=nav-item-container] :is(i,bit-icon).bwi-folder,
++ #bit-side-nav app-collection-filter [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){font-size:0!important;color:transparent!important;border-radius:0;background-color:transparent;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("../images/cofre/moeda-prata.svg");>*{visibility:hidden;}}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n+1) [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-prata.svg");}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n+2) [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-safira.svg");}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n+3) [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-brasa.svg");}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n+4) [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-esmeralda.svg");}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n+5) [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-ouro.svg");}
++ #bit-side-nav .cofre-vault-entry:nth-child(6n) [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-rubi.svg");}
++ #bit-side-nav app-collection-filter[data-moeda=ouro] [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-ouro.svg");}
++ #bit-side-nav app-collection-filter[data-moeda=brasa] [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-brasa.svg");}
++ #bit-side-nav app-collection-filter[data-moeda=esmeralda] [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-esmeralda.svg");}
++ #bit-side-nav app-collection-filter[data-moeda=rubi] [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-rubi.svg");}
++ #bit-side-nav app-collection-filter[data-moeda=safira] [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-safira.svg");}
++ #bit-side-nav app-collection-filter[data-moeda=prata] [data-testid=nav-item-container] :is(i,bit-icon):not([slot=end]){background-image:url("../images/cofre/moeda-prata.svg");}
+  .cofre-folder-nav{margin-top:8px;}
+  #bit-side-nav .cofre-folder-nav>bit-nav-item [data-testid=nav-item-interactive]{font-size:10px!important;text-transform:none;}
+  .cofre-secondary-navigation{border-top:1px solid #2c2522;margin:18px 5px 0;padding-top:8px;}
+diff --git a/apps/desktop/src/vault/app/vault-v3/vault-filter/vault-filter.component.html b/apps/desktop/src/vault/app/vault-v3/vault-filter/vault-filter.component.html
+index 2b3934a..42bbc90 100644
+--- a/apps/desktop/src/vault/app/vault-v3/vault-filter/vault-filter.component.html
++++ b/apps/desktop/src/vault/app/vault-v3/vault-filter/vault-filter.component.html
+@@ -4,7 +4,7 @@
+   </div>
+ } @else {
+   <div class="cofre-navigation">
+-    <div class="cofre-space-heading"><span class="cofre-space-avatar"><i class="bwi bwi-vault" aria-hidden="true"></i></span><span><strong>{{ activeFilter()?.selectedOrganizationNode?.node?.name || "Meu espaço" }}</strong><small>Bitwarden</small></span></div>
++    <div class="cofre-space-heading"><img class="cofre-space-coin" src="images/cofre/icone-espaco.svg" alt="" aria-hidden="true"><span><strong>{{ activeFilter()?.selectedOrganizationNode?.node?.name || "Meu espaço" }}</strong><small>Bitwarden</small></span></div>
+     <nav class="cofre-primary-navigation" aria-label="Navegação principal">
+       <bit-nav-item class="cofre-nav-profile" icon="bwi-user" text="Perfil" route="/profile" />
+       <app-type-filter [activeFilter]="activeFilter()" [cipherTypes]="cipherTypes()" />
+@@ -26,7 +26,7 @@
+     @if (showCollectionsFilter()) {
+       <div class="cofre-shared-vaults" aria-label="Cofres compartilhados">
+         @for (collection of collections()?.children ?? []; track collection.node.id) {
+-          <app-collection-filter [style.--cofre-vault-accent]="vaultColor(collection.node.id)" [activeFilter]="activeFilter()" [collection]="collection" />
++          <app-collection-filter [style.--cofre-vault-accent]="vaultColor(collection.node.id)" [attr.data-moeda]="vaultCoin(collection.node.id)" [activeFilter]="activeFilter()" [collection]="collection" />
+         }
+       </div>
+     }
+diff --git a/apps/desktop/src/vault/app/vault-v3/vault-filter/vault-filter.component.ts b/apps/desktop/src/vault/app/vault-v3/vault-filter/vault-filter.component.ts
+index 4bc256d..20fba0b 100644
+--- a/apps/desktop/src/vault/app/vault-v3/vault-filter/vault-filter.component.ts
++++ b/apps/desktop/src/vault/app/vault-v3/vault-filter/vault-filter.component.ts
+@@ -132,11 +132,19 @@ export class VaultFilterComponent implements OnInit {
+     this.isLoaded = true;
+   }
+ 
+-  protected vaultColor(key: string): string {
+-    const colors = ["#a995e8", "#57c7c0", "#e7b56b", "#78b5e8", "#dd91ae", "#99c68e"];
++  // Smaug: seis moedas no lugar das seis cores; a posição de cada cofre (hash do id) não muda.
++  private vaultSlot(key: string): number {
+     let hash = 0;
+     for (const letter of key || "vault") { hash = ((hash << 5) - hash + letter.charCodeAt(0)) | 0; }
+-    return colors[(hash >>> 0) % colors.length];
++    return (hash >>> 0) % 6;
++  }
++
++  protected vaultColor(key: string): string {
++    return ["#a89f94", "#3e9a68", "#d4a23a", "#4f7ba3", "#b3261e", "#e0533f"][this.vaultSlot(key)];
++  }
++
++  protected vaultCoin(key: string): string {
++    return ["prata", "esmeralda", "ouro", "safira", "rubi", "brasa"][this.vaultSlot(key)];
+   }
+ 
+   protected async manageVaults(){
+diff --git a/libs/common/src/vault/icon/cofre-item-style.ts b/libs/common/src/vault/icon/cofre-item-style.ts
+index 8eb1e73..64c08ad 100644
+--- a/libs/common/src/vault/icon/cofre-item-style.ts
++++ b/libs/common/src/vault/icon/cofre-item-style.ts
+@@ -51,6 +51,7 @@ export const COFRE_BRANDS = [
+   { id: "google", label: "Google" },
+   { id: "github", label: "GitHub" },
+   { id: "westerndigital", label: "Western Digital / WD" },
++  { id: "nas", label: "NAS / Armazenamento" },
+   { id: "pfsense", label: "pfSense" },
+   { id: "ubiquiti", label: "Ubiquiti / UniFi" },
+ ] as const;
+@@ -140,6 +141,7 @@ export function cofreItemStyle(cipher: CipherViewLike) {
+       [/\b(linux|debian)\b/, "linux"],
+       [/\bdocker\b/, "docker"],
+       [/\b(wd|western digital)\b/, "westerndigital"],
++      [/\b(nas|synology|qnap|truenas)\b/, "nas"],
+       [/\bpfsense\b/, "pfsense"],
+       [/\b(unifi|ubiquiti)\b/, "ubiquiti"],
+     ];
+diff --git a/libs/vault/src/services/cofre-personal-vault.service.ts b/libs/vault/src/services/cofre-personal-vault.service.ts
+index 0c7b6f0..8045a67 100644
+--- a/libs/vault/src/services/cofre-personal-vault.service.ts
++++ b/libs/vault/src/services/cofre-personal-vault.service.ts
+@@ -9,30 +9,30 @@ import { KeyService } from "@bitwarden/key-management";
+ import { EncString, EncryptService, SymmetricCryptoKey } from "@bitwarden/legacy-crypto";
+ 
+ export const COFRE_VAULT_ICONS = [
+-  ["vault", "Cofre", "vault", "#a998e5"],
+-  ["personal", "Pessoal", "user", "#82b7e5"],
+-  ["work", "Trabalho", "business", "#c6a1df"],
+-  ["family", "Família", "family", "#e9a3bd"],
+-  ["dev", "Desenvolvimento", "terminal", "#77ccc5"],
+-  ["server", "Servidores", "desktop", "#82aee7"],
+-  ["finance", "Finanças", "bank", "#e9bc78"],
+-  ["cards", "Cartões", "credit-card", "#82c5e2"],
+-  ["mail", "E-mail", "mail", "#e69aab"],
+-  ["web", "Sites", "globe", "#76bbe5"],
+-  ["security", "Segurança", "shield", "#a0c78a"],
+-  ["keys", "Chaves", "key", "#e8b470"],
+-  ["notes", "Anotações", "file-text", "#e5c779"],
+-  ["identity", "Documentos", "identity", "#8cc9ab"],
+-  ["projects", "Projetos", "collection", "#a0a4e0"],
+-  ["team", "Equipe", "groups", "#c5a2dd"],
+-  ["gifts", "Presentes", "gift", "#dd9eb8"],
+-  ["premium", "Especial", "diamond", "#79d0d5"],
+-  ["photos", "Fotografia", "camera", "#a6b3d8"],
+-  ["calendar", "Agenda", "calendar", "#bcaddd"],
+-  ["tools", "Ferramentas", "wrench", "#95b5c4"],
+-  ["favorites", "Favoritos", "star", "#efc375"],
+-  ["archive", "Arquivo", "archive", "#b1b7bf"],
+-  ["network", "Rede", "browser", "#7ac3cb"],
++  ["vault", "Cofre", "vault", "#a89f94"],
++  ["personal", "Pessoal", "user", "#4f7ba3"],
++  ["work", "Trabalho", "business", "#a89f94"],
++  ["family", "Família", "family", "#b3261e"],
++  ["dev", "Desenvolvimento", "terminal", "#3e9a68"],
++  ["server", "Servidores", "desktop", "#4f7ba3"],
++  ["finance", "Finanças", "bank", "#d4a23a"],
++  ["cards", "Cartões", "credit-card", "#4f7ba3"],
++  ["mail", "E-mail", "mail", "#b3261e"],
++  ["web", "Sites", "globe", "#4f7ba3"],
++  ["security", "Segurança", "shield", "#3e9a68"],
++  ["keys", "Chaves", "key", "#d4a23a"],
++  ["notes", "Anotações", "file-text", "#d4a23a"],
++  ["identity", "Documentos", "identity", "#3e9a68"],
++  ["projects", "Projetos", "collection", "#4f7ba3"],
++  ["team", "Equipe", "groups", "#a89f94"],
++  ["gifts", "Presentes", "gift", "#b3261e"],
++  ["premium", "Especial", "diamond", "#4f7ba3"],
++  ["photos", "Fotografia", "camera", "#4f7ba3"],
++  ["calendar", "Agenda", "calendar", "#a89f94"],
++  ["tools", "Ferramentas", "wrench", "#4f7ba3"],
++  ["favorites", "Favoritos", "star", "#d4a23a"],
++  ["archive", "Arquivo", "archive", "#a89f94"],
++  ["network", "Rede", "browser", "#4f7ba3"],
+ ].map(([id, label, glyph, color]) => ({ id, label, glyph, color, image: `images/cofre/vault-icons/${id}.svg` }));
+ export interface PersonalVault {
+   id: string;

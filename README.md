@@ -36,6 +36,7 @@ commit e aplica, em ordem:
 | `patches/0006-smaug-tela-de-entrada.patch` | religa as ilustrações de fundo da entrada (os tesouros) | manual |
 | `patches/0007-smaug-servidor-padrao.patch` | servidor já configurado, se a compilação receber um | manual |
 | `patches/0008-smaug-textos.patch` | "Bitwarden" vira "Smaug" nos textos em português | `ferramentas/textos_smaug.py` |
+| `patches/0009-smaug-icones.patch` + `extras-smaug/.../images/cofre/` | moeda do "Meu espaço", seis moedas nos cofres, baú padrão, Torre de vigia e ícones de NAS e pfSense no tema | `ferramentas/icones_smaug.py` |
 
 Conferido: código oficial + `0001` + `0002` + `extras/` reproduz exatamente os arquivos de
 código do `client/` do João (mesmo hash Git). Partir do código oficial, e não da pasta dele,
@@ -45,7 +46,7 @@ O que **não** muda: criptografia, login, sincronização e servidor são os do 
 dependência nova (`package-lock.json` oficial). "Cofre" no app é uma **pasta** do Bitwarden com
 nome, ícone e cor, não uma nova barreira de segurança.
 
-A arte do Smaug fica em [`marca/`](marca/). Os patches `0003`, `0004`, `0008` e o `extras-smaug/`
+A arte do Smaug fica em [`marca/`](marca/). Os patches `0003`, `0004`, `0008`, `0009` e o `extras-smaug/`
 são gerados pelos scripts de `ferramentas/` (só Python padrão): para mudar, altere o script ou a
 arte e gere de novo.
 

@@ -38,3 +38,13 @@ Os arquivos `tesouro-esquerda.svg` e `tesouro-direita.svg` têm fundo transparen
 ## Baú da tela de login
 
 O arquivo `icone-bau.svg` representa um baú medieval fechado, visto levemente de três quartos. Duas cintas de ferro acompanham a tampa abaulada, cantoneiras protegem a base e uma fechadura dourada ocupa o centro da frente. O desenho tem fundo transparente e foi conferido a 80 e 96 px sobre os fundos Covil e claro.
+
+## Ícones da interface
+
+A pasta `icones/` reúne a arte final da interface, no mesmo traço do baú (contorno Covil de 3 unidades, formas chapadas, `viewBox` 96 × 96, fundo transparente). Quem integra é `ferramentas/icones_smaug.py`.
+
+- `icone-espaco.svg`: moeda de ouro com o dragão guardando o baú, no lugar do quadrado roxo de "Meu espaço". É idêntica a `moeda-ouro.svg`.
+- `moeda-ouro.svg`, `moeda-brasa.svg`, `moeda-esmeralda.svg`, `moeda-rubi.svg`, `moeda-safira.svg`, `moeda-prata.svg`: as seis cores dos cofres na barra lateral (14 px).
+- `icone-cofre-padrao.svg`: baú fechado visto de frente, ícone padrão da lista de cofres.
+- `vigia-passkey.svg` e `vigia-2fa.svg`: marcas d'água da Torre de vigia (chave de acesso e autenticação de dois fatores).
+- `nas.svg` e `pfsense.svg`: armazenamento e firewall em ouro e pedra, no lugar dos ícones verde-menta e azul-claro.
